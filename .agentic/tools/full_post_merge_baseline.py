@@ -35,15 +35,24 @@ def default_state():
     return candidates[0].absolute()
 
 
+class DuplicateTestIdentity(RuntimeError):
+    """Repeated JUnit identities make before/after outcomes ambiguous."""
+
+
 def junit(path):
     cases = []
+    seen = set()
     for case in ET.parse(path).getroot().iter("testcase"):
+        identity = (case.get("classname", ""), case.get("name", ""))
+        if identity in seen:
+            raise DuplicateTestIdentity("Duplicate JUnit identity " + json.dumps(identity) + " in " + str(path))
+        seen.add(identity)
         status = "passed"
         if case.find("failure") is not None or case.find("error") is not None:
             status = "failed"
         elif case.find("skipped") is not None:
             status = "skipped"
-        cases.append((case.get("classname", ""), case.get("name", ""), status))
+        cases.append((*identity, status))
     return sorted(cases)
 
 
@@ -219,10 +228,13 @@ def execute(plan, state, logs):
                 row["regressions"].append("mypy did not emit a complete recognized result")
         elif not row["full_command_green"]:
             row["regressions"].append("configure/build did not complete successfully")
-    except (OSError, ET.ParseError) as error:
+    except (OSError, ET.ParseError, DuplicateTestIdentity) as error:
         row["result_parse_error"] = str(error)
+        row["result_parse_error_type"] = type(error).__name__
         row["matches_recorded_baseline"] = row["full_command_green"] = False
-        row["regressions"].append("result parsing failed")
+        row["regressions"].append({"result_parse_error": type(error).__name__, "detail": str(error)})
+        with output.open("a") as capture:
+            capture.write("\nRESULT_PARSE_ERROR " + json.dumps({"type": type(error).__name__, "detail": str(error)}) + "\n")
     return row
 
 
