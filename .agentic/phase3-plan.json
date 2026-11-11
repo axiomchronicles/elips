@@ -1,0 +1,373 @@
+{
+  "phase": 3,
+  "gate": "pending Phase2",
+  "concurrency": 4,
+  "pairs": [
+    {
+      "area": "core-api",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-core-api",
+        "branch": "agent/audit-core-api",
+        "report": "findings/audit-core-api-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-core-api",
+        "branch": "agent/devil-core-api",
+        "report": "findings/audit-core-api-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "index-types",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-index-types",
+        "branch": "agent/audit-index-types",
+        "report": "findings/audit-index-types-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-index-types",
+        "branch": "agent/devil-index-types",
+        "report": "findings/audit-index-types-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "quantizers",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-quantizers",
+        "branch": "agent/audit-quantizers",
+        "report": "findings/audit-quantizers-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-quantizers",
+        "branch": "agent/devil-quantizers",
+        "report": "findings/audit-quantizers-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "search-semantics",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-search-semantics",
+        "branch": "agent/audit-search-semantics",
+        "report": "findings/audit-search-semantics-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-search-semantics",
+        "branch": "agent/devil-search-semantics",
+        "report": "findings/audit-search-semantics-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "io",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-io",
+        "branch": "agent/audit-io",
+        "report": "findings/audit-io-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-io",
+        "branch": "agent/devil-io",
+        "report": "findings/audit-io-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "training",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-training",
+        "branch": "agent/audit-training",
+        "report": "findings/audit-training-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-training",
+        "branch": "agent/devil-training",
+        "report": "findings/audit-training-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "cpu-perf",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-cpu-perf",
+        "branch": "agent/audit-cpu-perf",
+        "report": "findings/audit-cpu-perf-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-cpu-perf",
+        "branch": "agent/devil-cpu-perf",
+        "report": "findings/audit-cpu-perf-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "gpu-common",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-gpu-common",
+        "branch": "agent/audit-gpu-common",
+        "report": "findings/audit-gpu-common-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-gpu-common",
+        "branch": "agent/devil-gpu-common",
+        "report": "findings/audit-gpu-common-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "metal",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-metal",
+        "branch": "agent/audit-metal",
+        "report": "findings/audit-metal-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-metal",
+        "branch": "agent/devil-metal",
+        "report": "findings/audit-metal-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "cuda",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-cuda",
+        "branch": "agent/audit-cuda",
+        "report": "findings/audit-cuda-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-cuda",
+        "branch": "agent/devil-cuda",
+        "report": "findings/audit-cuda-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "hip",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-hip",
+        "branch": "agent/audit-hip",
+        "report": "findings/audit-hip-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-hip",
+        "branch": "agent/devil-hip",
+        "report": "findings/audit-hip-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "test-coverage",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-test-coverage",
+        "branch": "agent/audit-test-coverage",
+        "report": "findings/audit-test-coverage-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-test-coverage",
+        "branch": "agent/devil-test-coverage",
+        "report": "findings/audit-test-coverage-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    },
+    {
+      "area": "build-bindings",
+      "gate": "Phase2 audited architecture reports complete",
+      "auditor": {
+        "task": "audit-build-bindings",
+        "branch": "agent/audit-build-bindings",
+        "report": "findings/audit-build-bindings-auditor.md",
+        "status": "queued"
+      },
+      "devil": {
+        "task": "devil-build-bindings",
+        "branch": "agent/devil-build-bindings",
+        "report": "findings/audit-build-bindings-devil.md",
+        "status": "queued"
+      },
+      "output_columns": [
+        "Capability",
+        "FAISS",
+        "elips",
+        "Gap type",
+        "Tier",
+        "Severity",
+        "Evidence level",
+        "file:line/repro"
+      ],
+      "source_edits": "forbidden untilPhase5",
+      "gpu_execution": "serialize through gpu-lock, noGPUperf overlap"
+    }
+  ],
+  "adjudication": "separate agent, mastergaps/contract/matrix only, noown-fixverification",
+  "requirements": "everyP0/P1 E0repro or exactE2citation; allcapabilities fixed/T3-justified/open"
+}
