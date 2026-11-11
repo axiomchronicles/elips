@@ -1,22 +1,62 @@
 {
   "phase": 0,
-  "gate": "blocked",
+  "gate": "BLOCKED",
+  "mission_complete": false,
   "blockers": [
-    "missing offline Metal Toolchain: GAP-P0-003, authorization question pending"
+    {
+      "gap": "GAP-P0-003",
+      "reason": "offline Metal Toolchain and metallib unavailable",
+      "action": "required-tool installation exception question pending",
+      "authorization_received": false
+    }
   ],
-  "complete": [
-    "state initialized",
-    "CPU build",
-    "CPU CTest baseline 3x 256/256, pending independent audit",
-    "Metal runtime device probe pending independent audit",
-    "FAISS CPU oracle smoke pending independent audit"
+  "completed_evidence": [
+    "CPU C++ baseline three runs 256/256 zero skips",
+    "Python CPU three runs 241/6/17; failures preserved",
+    "doctest and mypy failures independently reproduced",
+    "FAISS CPU oracle 12-case smoke and 420 independent checks",
+    "native Metal device primitive normal/debug validation independently executed",
+    "all reports audited and merged one cluster at a time"
   ],
-  "pending": [
-    "Python baseline",
-    "reports and claim audits",
-    "Metal build+suite3x",
-    "Phase1..8"
+  "post_merge_checks": {
+    "merge-p0-build": {
+      "all_available_status_maps_match": true,
+      "full_suite_green": false,
+      "results": ".agentic/logs/orchestrator/merge-p0-build/results.json"
+    },
+    "merge-p0-verifier": {
+      "all_available_status_maps_match": true,
+      "full_suite_green": false,
+      "results": ".agentic/logs/orchestrator/merge-p0-verifier/results.json"
+    },
+    "merge-p0-oracle": {
+      "all_available_status_maps_match": true,
+      "full_suite_green": false,
+      "results": ".agentic/logs/orchestrator/merge-p0-oracle/adjudicated-summary.json"
+    }
+  },
+  "report_only_merges": [
+    "3cf891eb10368a4a9ff8d02000df8874cc58b367 docs(swarm): merge independent Phase0 verification [GAP-P0-001 GAP-P0-003 GAP-P0-006 GAP-P0-007 GAP-P0-008 GAP-P0-009 GAP-P0-010]",
+    "eefd34a4272813c1cb6a11943824984e0fe11eea docs(swarm): merge Phase0 full baseline [GAP-P0-001 GAP-P0-005 GAP-P0-006 GAP-P0-007 GAP-P0-008 GAP-P0-009 GAP-P0-010 GAP-P0-011 GAP-P0-012]",
+    "3d60518773c87eb003fe6ec8833e615ae28ebc35 docs(swarm): merge Phase0 oracle evidence [GAP-P0-002 GAP-P0-003]"
   ],
-  "source_changes": false,
-  "next": "finish Phase0 wave; await toolchain authorization"
+  "production_changes": false,
+  "open_failure_counts": {
+    "python": 6,
+    "doctests": 1,
+    "mypy_errors": 5,
+    "python_skips": 17
+  },
+  "not_verified": [
+    "elips Metal E2E and Metal Python suite",
+    "CUDA/HIP execution and compilation",
+    "full architecture/capability audit",
+    "T0/T1 fixes",
+    "T2/T3 dispositions",
+    "performance",
+    "mutation/coverage/sanitizers/leaks/fuzz",
+    "full suite green across three runs"
+  ],
+  "resume": "Await missing-tool exception or genuinely runnable build-local toolchain, complete Phase0 Metal build and baseline3x, then honor phases1..8",
+  "stop_reason": "cannot pass required phase gate; user answer required for proposed system component import"
 }
