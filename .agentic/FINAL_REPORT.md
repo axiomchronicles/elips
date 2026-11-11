@@ -1,25 +1,22 @@
 # FAISS parity mission: IN PROGRESS, NOT COMPLETE
 
-Phase0 baseline gate passed after user-approved Xcode Metal Toolchain installation.
-E0 installed build27B47; E1 current CPU/Metal C++/Python builds; E0 baseline3x:
-CPU C++256/0/0 and Python241/6/17; Metal C++306/0/1 and Python263/0/1.
-Doctests44/1 and stricttyping5errors remain. Source gaps have not been fixed.
+Phase0 build/oracle/baseline gate and Phase1 audited architecture gate passed.
+Ten elips area reports are committed and independently claim-audited (38/164 samples).
+The corrected architecture synthesis has a separate cold review. FAISS core, GPU
+architecture and test-pattern source reviews are now running; reference source stays read-only.
 
-Separate E0 NumPy probe132/132 passes for exact integer L2/IP on CPU/Metal with
-signed independent MSL fastsqrt error-bound adjudication; original failedzero-tolerance
-probe/log preserved. This is scoped evidence, not arbitraryfloat/cosine/all-index parity.
-FAISSCPU oracle12smoke+420independentchecks remains usable; CUDA/HIP NOT EXECUTED.
+E0 CPU baseline: C++256passed/0failed/0skipped; Python241/6/17.
+E0 Metal baseline: C++306/0/1; Python263/0/1, each suite recorded three times.
+Known doctest/typing failures remain. E0 bounded independent NumPy probe132/132 passed
+only for the documented exact integer family with signed MSL precision justification;
+original failing probe retained. CUDA/HIP NOT COMPILED / NOT EXECUTED.
 
-Completed audited reportcluster merged. E0 full12stage current-source rebuild/test run
-baselineunchanged,regression_free=true,full_suite_green=false. Evidence:
-logs/orchestrator/full-regression/merge-metal-baseline-wave/results.json.
+All source correctness gaps remain open. Captured E0 failures include normalization,
+dimension wrapping, reset, count overflow, PQ/SQ safety, metadata/batching/EQL behavior,
+rejected-open data loss, package configuration and exception mapping. E2 GPU ownership,
+synchronization, fallback and completion-error paths require adversarial audit/execution.
 
-Phase1 core report delivered; index/quantization/search reports running. Known E0
-normalization overflow/underflow, dimensionwrap, nativeFlatreset content failure,
-and unequal-spanASANfailure (caller-contract classification pending) recorded.
-E2 WALpointer/transaction safety candidates require paired audit and reproduction.
-Architecture/gapcontract, fixes, fullMetalE2E,mutation/coverage/sanitizers/performance,
-final3xfullygreen suite and comprehensive parity report remain pending.
-
-Authoritative state: gate-state.json,ledger.md,gaps.md,claims.md,decisions.md,waves.json.
-Prior blocked snapshot preserved at findings/phase0-blocked-report.md.
+No source fix, all-capability contract, pre-fix full Metal E2E matrix, mutation/coverage,
+sanitizer sweep, performance proof or final stable green suite has been completed.
+Exact logs/commands and current gate state are in .agentic. The mission exit criteria
+remain unmet; this file is a progress record, not parity certification.
