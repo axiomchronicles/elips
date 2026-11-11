@@ -1,13 +1,25 @@
-# FAISS parity mission: IN PROGRESS
+# FAISS parity mission: IN PROGRESS, NOT COMPLETE
 
-The earlier Phase0 toolchain blocker was resolved after explicit user approval.
-E0: Xcode Metal Toolchain27B47 installed, compiler32023.922 executes and metallib resolves.
-E1: standalone shader and elips Metal C++/Python targets compiled and linked.
-CPU/Metal correctness baseline and independent audit remain separate from compilation.
-The resumed Metal suite is running; no phase gate has yet been granted.
+Phase0 baseline gate passed after user-approved Xcode Metal Toolchain installation.
+E0 installed build27B47; E1 current CPU/Metal C++/Python builds; E0 baseline3x:
+CPU C++256/0/0 and Python241/6/17; Metal C++306/0/1 and Python263/0/1.
+Doctests44/1 and stricttyping5errors remain. Source gaps have not been fixed.
 
-Current state: gate-state.json, ledger.md, decisions.md and findings/phase0-metal-build.md
-(report pending). The previous blocked snapshot is preserved at
-findings/phase0-blocked-report.md. All source gaps and Phases1..8 remain pending.
-No parity completion, CUDA/HIP execution, mutation/coverage/sanitizer/performance proof
-is claimed. CUDA/HIP NOT EXECUTED; no compiler available for E1.
+Separate E0 NumPy probe132/132 passes for exact integer L2/IP on CPU/Metal with
+signed independent MSL fastsqrt error-bound adjudication; original failedzero-tolerance
+probe/log preserved. This is scoped evidence, not arbitraryfloat/cosine/all-index parity.
+FAISSCPU oracle12smoke+420independentchecks remains usable; CUDA/HIP NOT EXECUTED.
+
+Completed audited reportcluster merged. E0 full12stage current-source rebuild/test run
+baselineunchanged,regression_free=true,full_suite_green=false. Evidence:
+logs/orchestrator/full-regression/merge-metal-baseline-wave/results.json.
+
+Phase1 core report delivered; index/quantization/search reports running. Known E0
+normalization overflow/underflow, dimensionwrap, nativeFlatreset content failure,
+and unequal-spanASANfailure (caller-contract classification pending) recorded.
+E2 WALpointer/transaction safety candidates require paired audit and reproduction.
+Architecture/gapcontract, fixes, fullMetalE2E,mutation/coverage/sanitizers/performance,
+final3xfullygreen suite and comprehensive parity report remain pending.
+
+Authoritative state: gate-state.json,ledger.md,gaps.md,claims.md,decisions.md,waves.json.
+Prior blocked snapshot preserved at findings/phase0-blocked-report.md.

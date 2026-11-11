@@ -72,8 +72,20 @@
     ],
     "scope": "baselinegate only, no sourcefix/fullcorrectness/EXITapproval"
   },
-  "pending_admin_wave": [
-    "full-regression-harness duplicate-JUnit fix+distinctreview",
-    "metadatareportclustermerge and fullcurrentCPU/Metalregression"
-  ]
+  "pending_admin_wave": [],
+  "latest_full_regression": {
+    "path": "logs/orchestrator/full-regression/merge-metal-baseline-wave/results.json",
+    "E0": true,
+    "planned_executed_commands": 12,
+    "baseline_unchanged": true,
+    "regression_free": true,
+    "full_suite_green": false
+  },
+  "phase1_status": {
+    "core": "reported/audited, notmergedyet",
+    "indexes": "running",
+    "quantization-training": "running",
+    "search": "running",
+    "remaining": "queued"
+  }
 }
