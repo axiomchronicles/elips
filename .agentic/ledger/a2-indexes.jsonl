@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T14:22:48.609719+00:00", "agent": "a2-indexes", "task": "Phase1 index architecture", "status": "queued", "milestone": "ownership declared", "next": "indexreport/source maps and invariants", "blockers": [], "evidence": {"ownership": ["worktree findings/elips-indexes.md", "root ledger/a2-indexes.jsonl append", "logs/a2-indexes/**", "build/a2-indexes/**"]}}

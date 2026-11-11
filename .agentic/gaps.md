@@ -26,3 +26,5 @@ unconditional hidden-hang skip GAP-P0-001. No missing CUDA/HIP execution is call
 compiler inventory achieved no E1. Complete static semantic audits remain pending.
 
 | GAP-P0-M-901 | P1 | Independent truth in Metal parity tests / UNTESTED | T1 | E2 | tests/integration/gpu/MetalRealKernelParityTest.cpp:94/:113 elips distance/GPU-output oracle; full tolerance derivation pending | orchestrator | OPEN; differential comparison alone not semantic truth |
+
+| ELIPS-CORE-001 | P1 | WAL raw pointer lifecycle / UNSAFE candidate | T0 | E2 | include/elips/elips.hpp:180; src/Database.cpp:896/:912/:1785/:1664 | orchestrator | OPEN; race/lifetime cited, NOT EXECUTED; needs separate reproducible audit |
