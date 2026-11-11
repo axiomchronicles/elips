@@ -63,7 +63,7 @@ Independent executable results:
 
 | Check | Actual result | Evidence |
 |---|---|---|
-| CPU full CTest regression | E0: 256 passed, no failure/skip; exit0; 48.95s (not a benchmark) | cpu-regression.txt/.xml |
+| CPU full CTest regression | E0: 256 passed, no failure/skip; exit0; 48.92s CTest wall time (not a benchmark) | cpu-regression.txt/.xml |
 | Literal author smoke | E0: 12 passed; seed20261111; L2/IP, ties, k>n, empty padding, CPU IO | oracle-smoke-repeat.txt |
 | New oracle adversary | E0: 420 passed; seed2026111101; tolerance0 | oracle-adversary.txt |
 | Native Metal probe compile | E1: compiled and linked independent binary | metal-probe-compile.txt |
