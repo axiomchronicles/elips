@@ -69,3 +69,7 @@ New independent FAISSCPUprobes show reference arithmetic limitations: F3 knownpq
 Phase2 coldreview caught overbroadE2 caller-isolation generalization. Root replaced synthesisclaim4 with exact ThreadedIndex worker-confinement and per-thread DistanceComputer sourcecontract, citingheaders; broaderadvice remainsinference/notuniversalthreadsafeclaim. No sourcecodebehaviorchanged. Finalscope/hashawaitsrevieweracceptance.
 
 Phase2requiredgatepassed:9reference reports/193claims/44samples, bothrootarchitectures independentlyaccepted29cb9e70 afterE2/E3clarification; fullcurrentsourceCPU/Metalregression afterreferencewave baselineunchanged, no new regressions. ReferenceGPUneverexecuted. LaunchPhase3IOauditor/devil pluscoreauditor; sourcefixes remainprohibiteduntilPhase5. Gate is referenceunderstanding, notcorrectnesscertificate.
+
+Phase3 IO auditor provider streamdisconnected before completion. Recovery1 narrows to complete report fromexisting source map/captured IO evidence; no probe assertions or sourcecode changed. Independent DevilIO continues. Max2recoveries pertask maintained; providerfault notproductfailure.
+
+DevilIO also provider stream-disconnected beforecompletion. PairedIOrecovery willbe serialized and narrowed, with no new exploratoryprobes until reportdeliverystable. Do notchange modelswithoutrequestedoverride; existingindependentcapturedCPUevidence retained. Eachrole retainsmax2recoveries. Coreauditor continues unblocked.
