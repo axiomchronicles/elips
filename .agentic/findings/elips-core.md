@@ -199,14 +199,20 @@ retained in `.agentic/build/a1-core/core_probe.cpp`; logs are absolute-root arti
 Deterministic fixed inputs are logged; no random data/generation was used.
 
 ```sh
-xcrun clang++ -std=c++23 -O1 -g -I<agent/a1-core-worktree>/include \
-  .agentic/build/a1-core/core_probe.cpp \
-  <agent/a1-core-worktree>/src/Metrics.cpp <agent/a1-core-worktree>/src/RecordID.cpp \
-  -o .agentic/build/a1-core/core_probe
-.agentic/build/a1-core/core_probe valid
-.agentic/build/a1-core/core_probe
-# Recompile with -fsanitize=address,undefined -fno-omit-frame-pointer:
-.agentic/build/a1-core/core_probe_asan short_span
+A1_SOURCE=/Users/kuroyami/TuboxLabProject/ellips/.agentic/worktrees/a1-core
+A1_STATE=/Users/kuroyami/TuboxLabProject/ellips/.agentic
+xcrun clang++ -std=c++23 -O1 -g -I"$A1_SOURCE/include" \
+  "$A1_STATE/build/a1-core/core_probe.cpp" \
+  "$A1_SOURCE/src/Metrics.cpp" "$A1_SOURCE/src/RecordID.cpp" \
+  -o "$A1_STATE/build/a1-core/core_probe"
+"$A1_STATE/build/a1-core/core_probe" valid
+"$A1_STATE/build/a1-core/core_probe"
+xcrun clang++ -std=c++23 -O1 -g -fsanitize=address,undefined \
+  -fno-omit-frame-pointer -I"$A1_SOURCE/include" \
+  "$A1_STATE/build/a1-core/core_probe.cpp" \
+  "$A1_SOURCE/src/Metrics.cpp" "$A1_SOURCE/src/RecordID.cpp" \
+  -o "$A1_STATE/build/a1-core/core_probe_asan"
+"$A1_STATE/build/a1-core/core_probe_asan" short_span
 ```
 
 E1 normal and ASan/UBSan probe builds compiled/linked. E0 valid mode exits0 with exact
