@@ -27,19 +27,23 @@ Production source and existing tests remain unchanged.
 
 ```mermaid
 flowchart TD
-    P[Python API and C ABI] --> D[Database / Collection]
+    P[Python database API] --> D[Database / Collection]
+    I[Python Index API and minimal C ABI] --> F[Index factory]
+    U[Python raw GPU API] --> B[Backend / buffers / pools / transfer]
     E[EQL parser and executor] --> D
     D --> R[Authoritative records and metadata]
-    D --> F[Index factory]
+    D --> F
     D <--> W[WAL, snapshot, segments and manifest]
     R --> MF[Metadata filter acceleration]
     MF --> S[Query planning and candidate selection]
-    S --> F
+    S --> C
+    S --> G
+    S --> R
     F --> C[Flat, HNSW, IVF Flat, IVF PQ, IVF SQ]
     F --> G[GPU indexes, hybrid and distribution]
     Q[PQ, OPQ, SQ8 / KMeans] --> C
     Q --> G
-    G --> B[Backend / buffers / pools / transfer]
+    G --> B
     B --> M[Metal]
     B --> N[CUDA]
     B --> H[HIP]
