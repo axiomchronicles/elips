@@ -47,3 +47,5 @@ Phase0 required GATE PASSED: CPU+Metal builds, all existing C++/Python baseline3
 Generatedignored Pythoncache .agentic/tools/__pycache__/full_post_merge_baseline.cpython-315.pyc retained as root-owned runtimeartifact; root also importedsameadminmodule. Reviewer futureimportsbytecodeoff; rerun affecteddiagnostic cleanly. No semantic/source/test artifact altered.
 
 CoreagentE2candidateELIPS-CORE-001: thread-safety promisevsunlockedrawWALpointer lifecycle. ExactcitationsfromA1reportpending; no E0race/UBclaim, source remainsunchanged; will enter pairedPhase3audit/Phase4concurrency baseline, notearlyfix.
+
+A3 streamdisconnect recovery1: old agentturn confirmedfailed, sourceworktreeclean, no quantreportwritten but allCPU/ASANlogs preserved. Reused sameworktree/branch with scope narrowed toreportcompletion,no probe reruns. Max2recoveries remains. A4 heartbeatgap>2expectedmilestones inspected: noownershipdrift/runningprobehang, logsinitiallyempty; reportingnarrowed andheartbeat restored, thenCPUprobe E0captured. No respawnneeded.
