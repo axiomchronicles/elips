@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T15:07:40.992004+00:00", "agent": "a7-metal", "task": "Phase1 metal", "status": "queued", "milestone": "ownershipdeclared;freshselfcontainedcontext", "next": "citedarchitecturereport", "blockers": [], "evidence": {"ownership": ["findings/elips-metal.md", "root ledger/a7-metal.jsonl append", "logs/a7-metal/**", "build/a7-metal/**"], "recovery": 0}}
