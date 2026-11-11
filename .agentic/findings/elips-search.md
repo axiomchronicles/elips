@@ -32,10 +32,10 @@ claims:
     evidence: logs/a4-search/search-probe-run.txt EQL_unbounded_threshold_detail; docs/eql.md:67-68; src/QueryExecutor.cpp:14,83-87
   - claim: The Metal top-k running buffer is capped at 1024 and uses a finite 1e38 pad; the host path lacks a corresponding k-limit rejection.
     evidence_level: E2
-    evidence: src/gpu_engine/backends/metal/MetalBackend.mm:248-276; shaders/elips_distance_kernels.metal:139-157,183-185
+    evidence: src/gpu_engine/backends/metal/MetalBackend.mm:248-276; src/gpu_engine/backends/metal/shaders/elips_distance_kernels.metal:139-157,183-185
   - claim: GPU single-query failures can become empty result sets; hybrid search may then use CPU, and GPU graph search directly delegates to its CPU graph.
     evidence_level: E2
-    evidence: src/gpu_engine/GpuBruteForceIndex.cpp:109-117; GpuHybridIndex.cpp:62-68; GpuGraphIndex.cpp:115-118
+    evidence: src/gpu_engine/GpuBruteForceIndex.cpp:109-117; src/gpu_engine/GpuHybridIndex.cpp:62-68; src/gpu_engine/GpuGraphIndex.cpp:115-118
   - claim: QueryBatcher copies pending vectors and protects the queue with a mutex, but start has no running guard and the callback setter is not synchronized with callback reads.
     evidence_level: E2
     evidence: src/gpu_engine/QueryBatcher.cpp:11-13,23-33,42-56,85-92,119-122
