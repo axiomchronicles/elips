@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T14:30:22.172145+00:00", "agent": "a4-search", "task": "Phase1 search", "status": "queued", "milestone": "ownership declared", "next": "cited architecture/invariants report", "blockers": [], "evidence": {"ownership": ["worktree findings/elips-search.md", "root ledger/a4-search.jsonl append", "logs/a4-search/**", "build/a4-search/**"]}}
