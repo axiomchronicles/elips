@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T15:42:44.906324+00:00", "agent": "a8-cuda", "task": "Phase1 a8-cuda", "status": "queued", "milestone": "ownership declared", "next": "citedarchitecturereport", "blockers": [], "evidence": {"ownership": ["worktree findings/elips-cuda.md", "root ledger/a8-cuda.jsonl append", "logs/a8-cuda/**", "build/a8-cuda/**"]}}

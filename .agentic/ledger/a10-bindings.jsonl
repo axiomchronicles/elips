@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T15:42:44.906597+00:00", "agent": "a10-bindings", "task": "Phase1 a10-bindings", "status": "queued", "milestone": "ownership declared", "next": "citedarchitecturereport", "blockers": [], "evidence": {"ownership": ["worktree findings/elips-bindings-build-tests.md", "root ledger/a10-bindings.jsonl append", "logs/a10-bindings/**", "build/a10-bindings/**"]}}
