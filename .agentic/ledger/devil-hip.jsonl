@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T21:53:42.214740+00:00", "agent": "devil-hip", "task": "Phase3 devil-hip", "status": "queued", "milestone": "ownership declared", "next": "independent capability review", "blockers": [], "evidence": {"ownership": ["worktree report per specs/devil-hip.md", "root ledger/devil-hip.jsonl append", "logs/devil-hip/**", "build/devil-hip/**"]}}
