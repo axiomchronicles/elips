@@ -32,3 +32,5 @@ eefd34a4272813c1cb6a11943824984e0fe11eea docs(swarm): merge Phase0 full baseline
 
 
 2026-11-11 resume: user explicitly approved Xcode installation and all commands required by the project. This supersedes rule8 installation-directory restriction for required Xcode components and authorizes necessary project commands. Prefer build/venv isolation for other dependencies; preserve FAISS read-only, tests, ownership and gates. `xcodebuild -showComponent MetalToolchain -json` reports uninstalled build27B47. Proceed with Apple recommended `xcodebuild -downloadComponent MetalToolchain` (download+installation), logging exact commands/output. No further permission request for the same authorization.
+
+Approved Xcode Metal Toolchain install E0 exit0; status installed build27B47. Compiler version32023.922 and metallib resolve, actual tiny shader compile/link E1 exit0. Evidence findings/phase0-toolchain-resume.md and logs/orchestrator/toolchain-resume/. GAP-P0-003 installation blocker resolved; phase0 elips Metal build/baseline remains pending, no gate granted.

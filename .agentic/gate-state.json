@@ -5,9 +5,10 @@
   "blockers": [
     {
       "gap": "GAP-P0-003",
-      "reason": "offline Metal Toolchain and metallib unavailable",
-      "action": "authorized Xcode Metal Toolchain download/install",
-      "authorization_received": true
+      "reason": "compiler installation resolved; elips Metal baseline still pending",
+      "action": "build/run full Metal baselines3x",
+      "authorization_received": true,
+      "installation_exit_code": 0
     }
   ],
   "completed_evidence": [
