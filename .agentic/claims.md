@@ -19,3 +19,9 @@ Selection retained at logs/orchestrator/claim-sample.json. Full independent repl
 | phase0-build.md | 10 / same sample | E0 strict mypy reexecuted: exit1,5errors in3files/28checked | logs/orchestrator/build-mypy-audit.txt |
 
 Build report sample0false; factual baseline accepted, phase gate blocked. An initial orchestrator audit resolved the venv interpreter symlink, accidentally invoking global Python without mypy. This invocation error is preserved in build-mypy-audit-invocation-error.txt and corrected by keeping the lexical venv path; it was never counted as a product or report failure.
+
+## Final verifier report audit, seed2026111103
+
+Sample2of9 (22.2%): claims1and5. E0 claim1 corroborated by independent recomputation of all4report hashes/counts, seeded indices and totals30claims/7samples (recon1/4, env2/9, oracle1/5, build3/12), exact report audit evidence read. E0 claim5 independently rebuilt the retained native probe then executed normal and MTL_DEBUG_LAYER=1/MTL_SHADER_VALIDATION=1 under exclusive gpu-lock: exit0 exact math assertions, completion status4/errornull. This does not verify elips Metal.
+
+Evidence logs/orchestrator/verifier-claim-sample-recomputed.json, verifier-metal-rebuild.txt, verifier-metal-normal.txt, verifier-metal-debug.txt. Sample0false. Accept factual Phase0-verification report commit0579d89902ec488c9159ca293aea73c65cd31c36. All baseline author reports independently reviewed; no phase gate granted.

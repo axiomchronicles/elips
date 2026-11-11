@@ -1,5 +1,5 @@
 from pathlib import Path
-import datetime, json, subprocess, sys, xml.etree.ElementTree as ET
+import datetime, json, os, subprocess, sys, xml.etree.ElementTree as ET
 root=Path(__file__).absolute().parents[2]
 state=root/'.agentic'
 label=sys.argv[1]
@@ -23,8 +23,9 @@ rows=[]
 for name,argv,cwd,expected,baseline in commands:
  start=datetime.datetime.now(datetime.timezone.utc).isoformat()
  with (logs/(name+'.txt')).open('w') as f:
-  f.write('COMMAND '+json.dumps(argv)+'\nCWD '+str(cwd)+'\n');f.flush()
-  run=subprocess.run(argv,cwd=cwd,stdout=f,stderr=subprocess.STDOUT)
+  env=os.environ.copy();env.update({'PYTHONPATH':str(runtime/'bindings'/'python'),'PYTHONDONTWRITEBYTECODE':'1'})
+  f.write('COMMAND '+json.dumps(argv)+'\nCWD '+str(cwd)+'\nENV '+json.dumps({k:env[k] for k in ['PYTHONPATH','PYTHONDONTWRITEBYTECODE']})+'\n');f.flush()
+  run=subprocess.run(argv,cwd=cwd,env=env,stdout=f,stderr=subprocess.STDOUT)
   f.write('\nEXIT_CODE '+str(run.returncode)+'\n')
  row={'name':name,'command':argv,'cwd':str(cwd),'start':start,'end':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exit_code':run.returncode,'expected_baseline_exit':expected,'evidence_level':'E0','log':str(logs/(name+'.txt'))}
  row['regression_free_against_recorded_baseline']=run.returncode==expected
