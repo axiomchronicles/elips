@@ -33,9 +33,9 @@ claims:
   - claim: Strict mypy reported 5 errors in 3 files across 28 checked source files.
     evidence_level: E0
     evidence: .agentic/logs/p0-build/python-typecheck.txt
-  - claim: GPU-only intent for Database.gpu_info is explicitly documented, while CPU device-selection tests invoke it unconditionally.
+  - claim: Older GPU-only intent for Database.gpu_info conflicts with the current unconditional public stub and CPU device-selection tests.
     evidence_level: E2
-    evidence: docs/_redesign/_naming_python.md:241; bindings/python/elips_python.cpp:2949; tests/python/test_device_selection.py:21
+    evidence: docs/_redesign/_naming_python.md:241; bindings/python/elips/_core.pyi:1022; bindings/python/elips_python.cpp:2949; tests/python/test_device_selection.py:21
   - claim: Runtime copies remain byte-identical to all original tracked files, and source/tests have no git diff.
     evidence_level: E0
     evidence: .agentic/logs/p0-build/runtime-source-identity.txt; source-preservation-check.txt
@@ -117,18 +117,18 @@ E1 binding build: isolated python-cpu directory, Metal/CUDA/ROCM OFF, Python ON,
 |---|---:|---:|---:|---:|---:|---:|---|
 | 1 | 241 | 6 | 17 | 264 | 9.99s | 1 | E0 python-run-1.txt/.xml |
 | 2 | 241 | 6 | 17 | 264 | 9.75s | 1 | E0 python-run-2.txt/.xml |
-| 3 | 241 | 6 | 17 | 264 | 10.33s | 1 | E0 python-run-3.txt/.xml |
+| 3 | 241 | 6 | 17 | 264 | 10.31s | 1 | E0 python-run-3.txt/.xml |
 
 E0 identical per-test outcomes across all three runs: [python-test-results.json](../logs/p0-build/python-test-results.json). No observed status flakiness; full Python baseline is failing. E0 doctests: 44 passed, 1 failed; strict mypy: 5 errors in 3 files, 28 checked source files. Binding demo and getting-started each exit 0; these are demonstration commands, not independent semantic proof.
 
 | Gap | Tier/severity proposal | Evidence | Failure and cause |
 |---|---|---|---|
 | GAP-P0-006 | T1/P1 | E0 python-run-1.xml; E2 bindings/python/elips_python.cpp:3154-3158; docs/gpu/index.md:17 | bf_knn CPU oracle test fails AttributeError: bf_knn absent. The entire binding is gated by ELIPS_GPU_ENABLED although CPU exact bf_knn is advertised. CPU binding parity gap, not incorrect numeric-result evidence because it never reached search. |
-| GAP-P0-007 | Adjudication required/P1 | E0 python-run-{1,2,3}.xml; E2 bindings/python/elips_python.cpp:2949-2951; docs/_redesign/_naming_python.md:241 | Five CPU device-selection tests fail AttributeError on Database.gpu_info. Source guard and explicit 'Keep (GPU build only)' intent demonstrate deliberate method absence. Tests assume metadata availability on CPU-only builds; independently adjudicate the documented API/test-scope disagreement before any test change. No evidence that actual CPU selection, warning or precedence failed. |
+| GAP-P0-007 | T1/P1 OPEN | E0 python-run-{1,2,3}.xml; E2 bindings/python/elips_python.cpp:2949-2951; _core.pyi:1022; docs/_redesign/_naming_python.md:241 | Five CPU device-selection tests fail AttributeError on Database.gpu_info. Older design notes say 'Keep (GPU build only)', but the current public stub exposes gpu_info unconditionally, and tests require CPU metadata. This remains an OPEN public API/build contract gap; the older note does not justify a new skip or test edit. The missing method prevents verification of CPU selection, warning and precedence results. |
 | GAP-P0-008 | T1/P1 | E0 python-doctests.txt; E2 bindings/python/elips/__init__.py:18, collection/collection.py:457, _internal/coercion.py:64 | Documented docs.add(text='alpha design note', metadatas=[...]) raises ValueError 'record input requires a vector, text, or document with text'. Presence of metadatas selects the column branch, which drops the scalar text. API/doc mixed-form disagreement remains open; no test/doc alteration made. |
 | GAP-P0-009 | T2/P2 | E0 python-typecheck.txt | Strict typing errors: _hydration.py:54 and engine.py:198 missing dict type args; collection.py:337/:353 StoredRecord mismatch; collection.py:623 str-or-None passed to str parameter. |
 
-All failure groups remain open. E2 the GPU-only gpu_info intent citation is a basis for independent review, not a unilateral decision that a test is wrong. Orchestrator must record justification and a different agent must review any test change. No source or tests were changed in this baseline wave.
+All failure groups remain open. E2 older GPU-only gpu_info intent conflicts with the current unconditional public stub; it does not justify changing or skipping these tests. Current README.md:86/:104 and _core.pyi:1783 also expose standalone bf_knn, corroborating GAP-P0-006. A separate verifier reviewed the public contract disagreement; orchestrator directed GAP-P0-007 to remain OPEN. No source or tests were changed in this baseline wave. Any future test change still requires written justification reviewed by a different agent.
 
 ## Explicit Python skip/gap/owner inventory
 
