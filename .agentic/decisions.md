@@ -75,3 +75,5 @@ Phase3 IO auditor provider streamdisconnected before completion. Recovery1 narro
 DevilIO also provider stream-disconnected beforecompletion. PairedIOrecovery willbe serialized and narrowed, with no new exploratoryprobes until reportdeliverystable. Do notchange modelswithoutrequestedoverride; existingindependentcapturedCPUevidence retained. Eachrole retainsmax2recoveries. Coreauditor continues unblocked.
 
 DevilIO Recovery1 streamfailed again. FinalRecovery2: freshsmallcontext report-only writer onownagent/devil-io-recovery2 branch; olddevilstopped, savedartifacts read-only. Muststillindependentlyattackfinalauditor33rows, no fakeexecutionornewprobe scope. Ifagainfailsmax2recoveries reached, markIOpairBLOCKED andhaltPhase3gatehonestly aftercurrentwave.
+
+FinalfreshIODevilRecovery2 succeeded:0aac435f report93lines/33rows(23accept,10refine), no newprobes/sourcechanges; no Blockedgate fromproviderfault. CoreDevil independentlyrefinedpaddingintentandwrappedreplacementthreshold. Sourcefixesstillgated, allreportsneedrootclaim-audit beforeadjudication.
