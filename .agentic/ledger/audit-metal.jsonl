@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T20:22:08.325357+00:00", "agent": "audit-metal", "task": "Phase3 audit-metal", "status": "queued", "milestone": "ownershipdeclared", "next": "pairedcapability/sourceaudit", "blockers": [], "evidence": {"ownership": ["worktree report per specs/audit-metal.md", "root ledger/audit-metal.jsonl append", "logs/audit-metal/**", "build/audit-metal/**"]}}
