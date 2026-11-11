@@ -1,13 +1,13 @@
 {
   "phase": 0,
-  "gate": "BLOCKED",
+  "gate": "RUNNING",
   "mission_complete": false,
   "blockers": [
     {
       "gap": "GAP-P0-003",
       "reason": "offline Metal Toolchain and metallib unavailable",
-      "action": "required-tool installation exception question pending",
-      "authorization_received": false
+      "action": "authorized Xcode Metal Toolchain download/install",
+      "authorization_received": true
     }
   ],
   "completed_evidence": [
@@ -57,6 +57,6 @@
     "mutation/coverage/sanitizers/leaks/fuzz",
     "full suite green across three runs"
   ],
-  "resume": "Await missing-tool exception or genuinely runnable build-local toolchain, complete Phase0 Metal build and baseline3x, then honor phases1..8",
-  "stop_reason": "cannot pass required phase gate; user answer required for proposed system component import"
+  "resume": "Install Metal component, complete pre-fix CPU/Metal baseline and independent audit; preserve later phase gates",
+  "stop_reason": null
 }

@@ -30,3 +30,5 @@ End of Phase0 wave: all three report clusters merged, available C++/Python/docte
 eefd34a4272813c1cb6a11943824984e0fe11eea docs(swarm): merge Phase0 full baseline [GAP-P0-001 GAP-P0-005 GAP-P0-006 GAP-P0-007 GAP-P0-008 GAP-P0-009 GAP-P0-010 GAP-P0-011 GAP-P0-012]
 3d60518773c87eb003fe6ec8833e615ae28ebc35 docs(swarm): merge Phase0 oracle evidence [GAP-P0-002 GAP-P0-003]
 
+
+2026-11-11 resume: user explicitly approved Xcode installation and all commands required by the project. This supersedes rule8 installation-directory restriction for required Xcode components and authorizes necessary project commands. Prefer build/venv isolation for other dependencies; preserve FAISS read-only, tests, ownership and gates. `xcodebuild -showComponent MetalToolchain -json` reports uninstalled build27B47. Proceed with Apple recommended `xcodebuild -downloadComponent MetalToolchain` (download+installation), logging exact commands/output. No further permission request for the same authorization.
