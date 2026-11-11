@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T18:21:15.129885+00:00", "agent": "f7-gpu", "task": "Phase2 FAISS f7-gpu", "status": "queued", "milestone": "ownership declared afterPhase1gate", "next": "read-onlyreferenceunderstanding", "blockers": [], "evidence": {"ownership": ["worktree report per specs/f7-gpu.md", "root ledger/f7-gpu.jsonl append", "logs/f7-gpu/**", "build/f7-gpu/**"]}}

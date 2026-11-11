@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T18:21:15.129696+00:00", "agent": "f1-core", "task": "Phase2 FAISS f1-core", "status": "queued", "milestone": "ownership declared afterPhase1gate", "next": "read-onlyreferenceunderstanding", "blockers": [], "evidence": {"ownership": ["worktree report per specs/f1-core.md", "root ledger/f1-core.jsonl append", "logs/f1-core/**", "build/f1-core/**"]}}

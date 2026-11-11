@@ -1,6 +1,6 @@
 {
-  "phase": 1,
-  "gate": "PHASE0_PASSED_PHASE1_RUNNING",
+  "phase": 2,
+  "gate": "PHASE1_PASSED_PHASE2_RUNNING",
   "mission_complete": false,
   "blockers": [],
   "completed_evidence": [
@@ -51,7 +51,7 @@
     "mutation/coverage/sanitizers/leaks/fuzz",
     "full suite green across three runs"
   ],
-  "resume": "Phase1 area reports; continue adminwavemonitoring; no source fixes beforePhase4",
+  "resume": "Phase2 read-onlyFAISSreports; no sourcefixesbeforePhase4",
   "stop_reason": null,
   "phase0_gate": {
     "passed": true,
@@ -87,5 +87,16 @@
     "quantization-training": "running",
     "search": "running",
     "remaining": "queued"
+  },
+  "phase1_gate": {
+    "passed": true,
+    "reports": 10,
+    "sampled_area_claims": 38,
+    "total_area_claims": 164,
+    "synthesis": "elips-architecture.md",
+    "independent_review": "findings/elips-architecture-verification.md",
+    "review_commit": "6563d86094e27dd60dd3f48310d5bfa7e69e3771",
+    "full_current_regression": "logs/orchestrator/full-regression/merge-phase1-architecture/results.json",
+    "scope": "audited source understanding, not correctness/parity"
   }
 }

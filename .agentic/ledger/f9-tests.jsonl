@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T18:21:15.129963+00:00", "agent": "f9-tests", "task": "Phase2 FAISS f9-tests", "status": "queued", "milestone": "ownership declared afterPhase1gate", "next": "read-onlyreferenceunderstanding", "blockers": [], "evidence": {"ownership": ["worktree report per specs/f9-tests.md", "root ledger/f9-tests.jsonl append", "logs/f9-tests/**", "build/f9-tests/**"]}}
