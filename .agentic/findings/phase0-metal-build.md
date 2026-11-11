@@ -3,7 +3,7 @@ agent: p0-metal-resume
 phase: 0
 status: needs-verify
 claims:
-  - claim: A fresh Metal configuration compiled and linked all 108 targets, including the offline shader library, C++ tests/lifecycle probe and Python extension.
+  - claim: A fresh Metal configuration compiled and linked all 108 build steps, including the offline shader library, C++ tests/lifecycle probe and Python extension.
     evidence_level: E1
     evidence: .agentic/logs/p0-metal-resume/metal-configure.txt; metal-build.txt (exit 0)
   - claim: All three complete CTest runs recorded 306 passed, zero failed and one skipped out of 307 registered tests.
@@ -42,7 +42,7 @@ claims:
 ---
 
 Summary:
-- E1 fresh Metal plus Python build: 108 targets compiled/linked, exit 0.
+- E1 fresh Metal plus Python build: 108 build steps completed, exit 0.
 - E0 CTest, each of three runs: 306 passed / 0 failed / 1 skipped; 307 registered.
 - E0 Python, each of three runs: 263 passed / 0 failed / 1 skipped; 264 collected.
 - E0 all per-test status maps stable across the three runs of each suite.
@@ -82,8 +82,8 @@ E0 environment inventory: Python 3.12.15, elips 1.1.0, NumPy 2.5.4, pytest 9.2.0
 | CTest 2 | 306 | 0 | 1 | 307 | 0 | 51.88 s | E0 metal-run-2.txt/.xml |
 | CTest 3 | 306 | 0 | 1 | 307 | 0 | 51.42 s | E0 metal-run-3.txt/.xml |
 | Python 1 | 263 | 0 | 1 | 264 | 0 | 16.80 s | E0 python-run-1.txt/.xml |
-| Python 2 | 263 | 0 | 1 | 264 | 0 | 16.66 s | E0 python-run-2.txt/.xml |
-| Python 3 | 263 | 0 | 1 | 264 | 0 | 16.70 s | E0 python-run-3.txt/.xml |
+| Python 2 | 263 | 0 | 1 | 264 | 0 | 16.65 s | E0 python-run-2.txt/.xml |
+| Python 3 | 263 | 0 | 1 | 264 | 0 | 16.69 s | E0 python-run-3.txt/.xml |
 | Doctests | 44 | 1 | 0 | 45 | 1 | not a benchmark | E0 python-doctests.txt/.xml |
 
 E0 exact JUnit names, outcomes, durations and failure/skip details are in
