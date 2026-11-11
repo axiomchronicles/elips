@@ -1,0 +1,6 @@
+logs/
+worktrees/
+build/
+venv/
+gpu-lock
+__pycache__/

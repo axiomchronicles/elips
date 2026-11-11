@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T12:52:39.256587+00:00", "agent": "p0-build", "task": "CPU/Metal baseline", "status": "queued", "milestone": "ownership declared", "next": "Phase 0", "blockers": [], "evidence": {"ownership": [".agentic/findings/phase0-build.md", ".agentic/ledger/p0-build.jsonl", ".agentic/logs/p0-build/**", ".agentic/build/p0-build/**"]}}
