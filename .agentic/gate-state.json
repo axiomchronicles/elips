@@ -1,0 +1,22 @@
+{
+  "phase": 0,
+  "gate": "blocked",
+  "blockers": [
+    "missing offline Metal Toolchain: GAP-P0-003, authorization question pending"
+  ],
+  "complete": [
+    "state initialized",
+    "CPU build",
+    "CPU CTest baseline 3x 256/256, pending independent audit",
+    "Metal runtime device probe pending independent audit",
+    "FAISS CPU oracle smoke pending independent audit"
+  ],
+  "pending": [
+    "Python baseline",
+    "reports and claim audits",
+    "Metal build+suite3x",
+    "Phase1..8"
+  ],
+  "source_changes": false,
+  "next": "finish Phase0 wave; await toolchain authorization"
+}

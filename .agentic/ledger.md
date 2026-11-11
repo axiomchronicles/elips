@@ -1,7 +1,8 @@
 # Swarm ledger
 
-| Agent | Task | Status | Milestone | Next |
+| Agent | Status | Milestone | Next | Blockers |
 |---|---|---|---|---|
-| orchestrator | Phase 0 | running | state initialized | launch baseline helpers |
-| p0-build | CPU/Metal baseline | queued | ownership declared | build and suite 3x |
-| p0-oracle | environment/FAISS oracle | queued | ownership declared | inventory and oracle |
+| orchestrator | running | ownership declared | Phase 0 | [] |
+| p0-build | running | python-run-2 exit 1 | next baseline command | ['/Users/kuroyami/TuboxLabProject/ellips/.agentic/logs/p0-build/python-run-2.txt'] |
+| p0-oracle | running | FAISS CPU installed; Metal runtime probe attempted | NumPy ground-truth oracle smoke | ['offline Metal Toolchain missing', 'CUDA/HIP unavailable'] |
+| p0-verifier | running | ownership and inputs read | independent CPU regression, oracle adversary and Metal probe | [] |
