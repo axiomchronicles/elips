@@ -77,3 +77,5 @@ DevilIO also provider stream-disconnected beforecompletion. PairedIOrecovery wil
 DevilIO Recovery1 streamfailed again. FinalRecovery2: freshsmallcontext report-only writer onownagent/devil-io-recovery2 branch; olddevilstopped, savedartifacts read-only. Muststillindependentlyattackfinalauditor33rows, no fakeexecutionornewprobe scope. Ifagainfailsmax2recoveries reached, markIOpairBLOCKED andhaltPhase3gatehonestly aftercurrentwave.
 
 FinalfreshIODevilRecovery2 succeeded:0aac435f report93lines/33rows(23accept,10refine), no newprobes/sourcechanges; no Blockedgate fromproviderfault. CoreDevil independentlyrefinedpaddingintentandwrappedreplacementthreshold. Sourcefixesstillgated, allreportsneedrootclaim-audit beforeadjudication.
+
+CPUdesignreport rejected20%false sampledclaim; assignindependentaudit-cpu-perf-rerun1, newownbranch/worktree/exclusiveprimaryreportfile. Preserveoriginalreport+evidence and requireDevilattacknewimmutable report beforeareaapproval. No performance ranking withoutE0numbers.
