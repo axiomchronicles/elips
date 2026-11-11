@@ -1,7 +1,7 @@
 ---
 agent: p0-build
 phase: 0
-status: partial-needs-verify
+status: needs-verify
 claims:
   - claim: CPU targets compiled and linked in an isolated RelWithDebInfo build.
     evidence_level: E1
@@ -24,6 +24,21 @@ claims:
   - claim: Existing Metal brute-force integration test asserts counts without semantic result distances or IDs.
     evidence_level: E2
     evidence: tests/integration/gpu/MetalBackendTest.cpp:160-186
+  - claim: The Python CPU extension compiled and linked; all three Python runs had 241 passed, 6 failed and 17 skipped.
+    evidence_level: E0
+    evidence: .agentic/logs/p0-build/python-cpu-build.txt; python-run-{1,2,3}.txt/.xml; python-test-results.json
+  - claim: Python doctests had 44 passed and 1 failure in the documented mixed scalar/column add call.
+    evidence_level: E0
+    evidence: .agentic/logs/p0-build/python-doctests.txt/.xml; bindings/python/elips/__init__.py:18
+  - claim: Strict mypy reported 5 errors in 3 files across 28 checked source files.
+    evidence_level: E0
+    evidence: .agentic/logs/p0-build/python-typecheck.txt
+  - claim: GPU-only intent for Database.gpu_info is explicitly documented, while CPU device-selection tests invoke it unconditionally.
+    evidence_level: E2
+    evidence: docs/_redesign/_naming_python.md:241; bindings/python/elips_python.cpp:2949; tests/python/test_device_selection.py:21
+  - claim: Runtime copies remain byte-identical to all original tracked files, and source/tests have no git diff.
+    evidence_level: E0
+    evidence: .agentic/logs/p0-build/runtime-source-identity.txt; source-preservation-check.txt
 ---
 
 ## Summary
@@ -36,7 +51,7 @@ claims:
 - E2 GAP-P0-001: an unconditional skip hides a claimed Metal hang.
 - E2 GAP-P0-005: Metal brute-force integration test has only count assertions.
 - E2 Existing mocked-GPU tests receive no real-GPU parity credit.
-- E0 Full Python baseline commands are running in an isolated build/venv.
+- E0 Python 3x: each 241 passed / 6 failed / 17 skipped; doctests 44 passed / 1 failed; mypy 5 errors.
 - Phase 0 gate remains blocked on Metal build/execution. No source/test edits.
 
 ## Configuration and evidence locations
@@ -90,6 +105,57 @@ E2 `--gtest_also_run_disabled_tests` does not remove an unconditional GTEST_SKIP
 
 E0 source declarations inventory: 312 C++ TEST declarations and 180 Python test functions before parametrization. These are not execution/coverage counts. CPU CTest covers 256 cases. E2 other declared C++ cases are conditional backend tests; fuzz targets and consumer packaging smoke checks are separate workflows.
 
+## Full Python CPU baseline
+
+E0 Python 3.12.15 was selected from /opt/homebrew/bin/python3.12 because default python3 is 3.15 and the repository pins pybind11 2.13.6 (E2 CMakeLists.txt:389). Selection of an already installed supported interpreter avoids a new toolchain install. Venv: STATE/build/p0-build/python-venv. Exact install: venv/bin/python -m pip install --disable-pip-version-check 'numpy<3' pytest mypy. E0 installed versions: NumPy 2.5.4, pytest 9.2.0, mypy 2.4.1; complete pins in python-pip-freeze.txt. All installs stayed inside the owned venv/build tree.
+
+E0 tests insert bindings/python ahead of PYTHONPATH. To preserve source ownership, tracked repository files were copied unchanged into STATE/build/p0-build/python-runtime-tree, and CMake ELIPS_PYTHON_OUTPUT_DIR emits the extension into that copy. python-runtime-copy-manifest.json lists every copied file. runtime-source-identity.txt compares SHA256 digests of every copied tracked file; source-preservation-check.txt records no source/test diff. Tests were not adapted, weakened or patched.
+
+E1 binding build: isolated python-cpu directory, Metal/CUDA/ROCM OFF, Python ON, tests/CLI/bench OFF, PYTHON_EXECUTABLE set to venv Python. It compiled and linked 24 targets. E0 runtime inventory confirms the emitted extension path and has_gpu=False; this is a CPU-only build, not a Metal fallback.
+
+| Run | Passed | Failed | Skipped | Collected | Duration | Exit | Evidence |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | 241 | 6 | 17 | 264 | 9.99s | 1 | E0 python-run-1.txt/.xml |
+| 2 | 241 | 6 | 17 | 264 | 9.75s | 1 | E0 python-run-2.txt/.xml |
+| 3 | 241 | 6 | 17 | 264 | 10.33s | 1 | E0 python-run-3.txt/.xml |
+
+E0 identical per-test outcomes across all three runs: [python-test-results.json](../logs/p0-build/python-test-results.json). No observed status flakiness; full Python baseline is failing. E0 doctests: 44 passed, 1 failed; strict mypy: 5 errors in 3 files, 28 checked source files. Binding demo and getting-started each exit 0; these are demonstration commands, not independent semantic proof.
+
+| Gap | Tier/severity proposal | Evidence | Failure and cause |
+|---|---|---|---|
+| GAP-P0-006 | T1/P1 | E0 python-run-1.xml; E2 bindings/python/elips_python.cpp:3154-3158; docs/gpu/index.md:17 | bf_knn CPU oracle test fails AttributeError: bf_knn absent. The entire binding is gated by ELIPS_GPU_ENABLED although CPU exact bf_knn is advertised. CPU binding parity gap, not incorrect numeric-result evidence because it never reached search. |
+| GAP-P0-007 | Adjudication required/P1 | E0 python-run-{1,2,3}.xml; E2 bindings/python/elips_python.cpp:2949-2951; docs/_redesign/_naming_python.md:241 | Five CPU device-selection tests fail AttributeError on Database.gpu_info. Source guard and explicit 'Keep (GPU build only)' intent demonstrate deliberate method absence. Tests assume metadata availability on CPU-only builds; independently adjudicate the documented API/test-scope disagreement before any test change. No evidence that actual CPU selection, warning or precedence failed. |
+| GAP-P0-008 | T1/P1 | E0 python-doctests.txt; E2 bindings/python/elips/__init__.py:18, collection/collection.py:457, _internal/coercion.py:64 | Documented docs.add(text='alpha design note', metadatas=[...]) raises ValueError 'record input requires a vector, text, or document with text'. Presence of metadatas selects the column branch, which drops the scalar text. API/doc mixed-form disagreement remains open; no test/doc alteration made. |
+| GAP-P0-009 | T2/P2 | E0 python-typecheck.txt | Strict typing errors: _hydration.py:54 and engine.py:198 missing dict type args; collection.py:337/:353 StoredRecord mismatch; collection.py:623 str-or-None passed to str parameter. |
+
+All failure groups remain open. E2 the GPU-only gpu_info intent citation is a basis for independent review, not a unilateral decision that a test is wrong. Orchestrator must record justification and a different agent must review any test change. No source or tests were changed in this baseline wave.
+
+## Explicit Python skip/gap/owner inventory
+
+E0 17 actual skips per run. Owner is orchestrator until a later wave assigns implementation or verification ownership. GAP-P0-010 covers unavailable execution/API coverage in this CPU-only build; GAP-P0-011 covers untested CPU-only device-string rejection; GAP-P0-012 covers the deliberate seam-file exemption. These are accounting rows, not approval to retain skips at the exit gate.
+
+| Test (tests/python/) | Gap ID | Owner | E0 skip reason |
+|---|---|---|---|
+| test_bf_knn_large::test_bf_knn_metal_matches_numpy_oracle_and_cpu | GAP-P0-010 | orchestrator | no runtime Metal device |
+| test_device_selection::test_device_metal_uses_gpu | GAP-P0-010 | orchestrator | no runtime Metal device |
+| test_device_selection::test_unknown_device_string_is_rejected | GAP-P0-011 | orchestrator | device-string parsing requires GPU bindings |
+| test_exposed_surface::test_can_fit_index_scales_with_request_size | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_gpu_select_returns_a_usable_handle | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_gpu_distance_kernel_matches_the_cpu | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_gpu_top_k_selects_the_nearest | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_gpu_kernels_validate_their_inputs | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_closed_gpu_handle_refuses_work | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_gpu_memory_accounting_is_consistent | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_gpu_profiler_records_and_clears | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_accelerator_returns_none_or_a_handle | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_accelerator_search_finds_the_nearest_neighbour | GAP-P0-010 | orchestrator | no GPU device available |
+| test_exposed_surface::test_accelerator_raw_handle_is_reachable | GAP-P0-010 | orchestrator | no GPU device available |
+| test_gpu_memory_cycles::test_metal_create_destroy_cycles_are_bounded | GAP-P0-010 | orchestrator | no runtime Metal device |
+| test_gpu_memory_cycles::test_bf_knn_metal_repeated_dispatch_stays_correct | GAP-P0-010 | orchestrator | no runtime Metal device |
+| test_native_seam::test_modules_import_the_seam_not_the_extension[_native.py] | GAP-P0-012 | orchestrator | the seam is the one module allowed to import the extension |
+
+E2 other source-level GTEST_SKIP sites from source-gtest-skip-inventory.json also use GAP-P0-010/orchestrator for unavailable-device accounting, except the hidden hang skip GAP-P0-001/orchestrator. Those C++ sites did not execute in this wave.
+
 ## Reproduction
 
 ```sh
@@ -106,6 +172,19 @@ cmake --build "$STATE/build/p0-build/metal" --parallel 2
 
 E3 reproduction expectation: CPU baseline can be rerun; Metal remains blocked while component state is unchanged. Use distinct audit log filenames to preserve original evidence.
 
+E0 exact Python command pattern (run from the unchanged runtime copy; audit output paths below preserve originals):
+
+```sh
+STATE=/Users/kuroyami/TuboxLabProject/ellips/.agentic
+cd "$STATE/build/p0-build/python-runtime-tree"
+PYTHONPATH="$PWD/bindings/python" "$STATE/build/p0-build/python-venv/bin/python" -m pytest tests/python -q -ra --junitxml="$STATE/logs/p0-build/audit-python-run.xml" -o cache_dir="$STATE/build/p0-build/pytest-cache"
+PYTHONPATH="$PWD/bindings/python" "$STATE/build/p0-build/python-venv/bin/python" -m pytest --doctest-modules bindings/python/elips -q -ra -o cache_dir="$STATE/build/p0-build/pytest-cache"
+cd bindings/python
+"$STATE/build/p0-build/python-venv/bin/python" -m mypy --strict --cache-dir "$STATE/build/p0-build/mypy-cache" elips
+```
+
+Complete configure/install/copy/build commands are captured in commands.jsonl and python_baseline_runner.py, both under STATE/logs/p0-build. Test seed literals are captured in test-seed-inventory.txt; no new random seed was introduced.
+
 ## Not verified
 
-Metal elips runtime and CTest stability, debug layer, shader validation, GPU safety/leaks, Python results (pending), sanitizer builds, line/branch coverage, mutation gate, CUDA/HIP compilation and execution. CUDA/HIP NOT EXECUTED. This is baseline evidence awaiting independent audit, not final correctness certification.
+Metal elips runtime and CTest stability, debug layer, shader validation, GPU safety/leaks, Metal Python execution, sanitizer builds, line/branch coverage, mutation gate, CUDA/HIP compilation and execution. CUDA/HIP NOT EXECUTED. This is baseline evidence awaiting independent audit, not final correctness certification.
