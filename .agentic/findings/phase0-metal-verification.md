@@ -6,9 +6,12 @@ claims:
   - claim: Random samples corroborated one of four toolchain claims and three of twelve resumed Metal baseline claims, with zero false sampled claims.
     evidence_level: E0
     evidence: logs/p0-metal-verifier/claim-samples.json; commands.jsonl; audit table below
-  - claim: Installed Metal Toolchain build 27B47 and compiler 32023.922 are independently corroborated, and a tiny shader compiled and linked in the verifier build directory.
-    evidence_level: E0/E1
-    evidence: logs/p0-metal-verifier/toolchain-status.txt; metal-version.txt; tiny-shader-compile.txt; tiny-shader-link.txt
+  - claim: Installed Metal Toolchain build 27B47 and compiler 32023.922 are independently corroborated.
+    evidence_level: E0
+    evidence: logs/p0-metal-verifier/toolchain-status.txt; metal-version.txt
+  - claim: A tiny shader compiled and linked in the verifier build directory.
+    evidence_level: E1
+    evidence: logs/p0-metal-verifier/tiny-shader-compile.txt; tiny-shader-link.txt
   - claim: An independent fresh Metal C++ configuration compiled and linked 106 build steps, including shaders, tests and lifecycle probe.
     evidence_level: E1
     evidence: logs/p0-metal-verifier/independent-metal-configure.txt; independent-metal-build.txt
@@ -21,10 +24,10 @@ claims:
   - claim: All 523 copied runtime inputs are byte-identical and source preservation diff is empty.
     evidence_level: E0
     evidence: logs/p0-metal-verifier/runtime-copy-audit.json; source-preservation.txt
-  - claim: Strict mypy independently reproduced exactly five errors in three files across28 checked source files.
+  - claim: Strict mypy independently reproduced exactly five errors in three files across 28 checked source files.
     evidence_level: E0
     evidence: logs/p0-metal-verifier/sampled-mypy-replay.txt
-  - claim: The strict independent NumPy probe executed80cases with75passes and5L2failures, then stopped after three consecutive identical errors; all64negated-IP cases passed exactly.
+  - claim: The strict independent NumPy probe executed 80 cases with 75 passes and 5 L2 failures, then stopped after three consecutive identical errors; all 64 negated-IP cases passed exactly.
     evidence_level: E0
     evidence: logs/p0-metal-verifier/numpy-bf-probe.txt; numpy-probe-summary.json; numpy_bf_probe.py
   - claim: ELIPS true-L2 and negated-IP output magnitudes intentionally differ from FAISS squared-L2 and positive-IP conventions; no T3 disposition is approved here.
@@ -36,15 +39,15 @@ claims:
 ---
 
 Summary:
-- E0: sampled toolchain claim2/4 and baseline claims7/11/12 of12, seed2026111104; zero false.
+- E0: sampled toolchain claim 2/4 and baseline claims 7/11/12 of 12, seed 2026111104; zero false.
 - E0/E1: installed component and actual shader compile/link independently corroborated.
-- E1: fresh independent C++ Metal build completed106steps; no Python core recompile required.
-- E0: own full Metal CTest:306passed/0failed/1reported-hangskip of307.
+- E1: fresh independent C++ Metal build completed 106 steps; no Python core recompile required.
+- E0: own full Metal CTest:306 passed / 0 failed / 1 reported-hang skip of 307.
 - E0: all three author C++/Python JUnit status maps independently match,306/0/1 and263/0/1.
-- E0: independent source-copy audit523files/0mismatches; mypy exact5errors reproduced.
-- E0: strict NumPy probe80cases:75passed/5failed; all64negated-IP cases exact.
+- E0: independent source-copy audit 523 files / 0 mismatches; mypy exact 5 errors reproduced.
+- E0: strict NumPy probe 80 cases: 75 passed / 5 failed; all 64 negated-IP cases exact.
 - E3: zero-tolerance sqrt assumption needs a different agent's adjudication; failures preserved.
-- E2: coverage gapGAP-P0-M-901 and deliberate metric divergence are not approvedT3 exceptions.
+- E2: coverage gap GAP-P0-M-901 and deliberate metric divergence are not approved T3 exceptions.
 - E0/E3: no elips final parity/phase gate is granted; CUDA/HIP NOT EXECUTED.
 
 ## Claims audited
@@ -56,8 +59,8 @@ Author report commit: `1dc6edce905c28fbce34c893962171a3b54ffaf4` (12claims).
 
 | Report | Selected 1-based claims | Result | Independent evidence |
 |---|---|---|---|
-| phase0-toolchain-resume.md | 2of4 (25%) | TRUE E0 | Fresh `xcodebuild -showComponent MetalToolchain -json` reports installed27B47; original recorded download/install exit0 checked; toolchain-status.txt |
-| phase0-metal-build.md | 7,11,12of12 (25%) | TRUE E0/E2 | Exact mypy5errors reexecuted; metal/compiler/link reexecuted; CMakeCache CUDA/ROCM OFF entries inspected; sampled-mypy-replay.txt, metal-version.txt, metallib-path.txt, disabled-cuda-hip-cache.txt |
+| phase0-toolchain-resume.md | 2of4 (25%) | TRUE E0 | Fresh `xcodebuild -showComponent MetalToolchain -json` reports installed 27B47; original recorded download/install exit0 checked; toolchain-status.txt |
+| phase0-metal-build.md | 7,11,12of12 (25%) | TRUE E0/E2 | Exact mypy5 errors reexecuted; metal/compiler/link reexecuted; CMakeCache CUDA/ROCM OFF entries inspected; sampled-mypy-replay.txt, metal-version.txt, metallib-path.txt, disabled-cuda-hip-cache.txt |
 
 No sampled claim was false; none was rejected. E2 no-backend-compilation statements remain
 static/configuration evidence rather than GPU execution. Supplemental checks rebuilt the
@@ -66,15 +69,15 @@ author's unchanged runtime tree; verifier caches and compiler/test artifacts are
 
 ## Executed results and ground truth
 
-E0 independently rebuilt CTest:307cases,306passed,0failed,1skipped. The skipped case is
+E0 independently rebuilt CTest: 307 cases, 306 passed, 0 failed, 1 skipped. The skipped case is
 `GpuMemoryPoolTest.acquire_and_release`, with unconditional GTEST_SKIP at
 `tests/unit/gpu/GpuMemoryManagerTest.cpp:114`. This is not memory-pool correctness evidence.
-E0 all author Python runs:263passed/0failed/1skipped; sole skip is the explicit
+E0 all author Python runs:263 passed / 0 failed / 1 skipped; sole skip is the explicit
 `test_modules_import_the_seam_not_the_extension[_native.py]` exemption. Complete status
 maps across all three runs of each suite were independently compared, not merely totals.
 E0 strict mypy: five errors at `_hydration.py:54`, `collection.py:337/:353/:623`, `engine.py:198`.
 
-E0 independent NumPy probe seed2026111104: queries7, database43; dimensions1/3/7/31/33/127;
+E0 independent NumPy probe seed 2026111104: queries 7, database 43; dimensions 1/3/7/31/33/127;
 noncontiguous host views; duplicate vectors and zero-IP queries; k1/5/43/48; every returned
 ID checked for domain/uniqueness and every returned distance checked against independent
 NumPy float64 arithmetic. Each CPU and explicit Metal call has its own independent truth.
@@ -86,20 +89,20 @@ MetricType.h:30-31 and IndexFlat.cpp:40-45 describe raw squared L2 and positive 
 product. This is a candidate DIVERGES-ON-PURPOSE requiring Phase3 adjudication, not an
 already-approved T3 exception and not raw FAISS distance equality.
 
-E0 all64IPcases passed zero tolerance across both CPU/Metal, odd dimensions, k>ntotal,
+E0 all 64 IP cases passed zero tolerance across both CPU/Metal, odd dimensions, k>ntotal,
 noncontiguous views, ties and batched/single queries. E2 bound follows integer coordinates
-[-17,17], d<=127: each absolute product<=289 and each dot accumulation<=36703, below2^24;
+[-17,17], d <= 127: each absolute product<=289 and each dot accumulation<=36703, below 2^24;
 FP32 products/partial sums remain exact. No tolerance was fitted to observed outputs.
 
 ## Preserved precision failure requiring adjudication
 
-E0 the whole new probe exited1 after80executed cases:75passed/5failed. Three consecutive
+E0 the whole new probe exited1 after 80 executed cases: 75 passed / 5 failed. Three consecutive
 same assertions stopped the remaining cases; later L2 dimensions and empty-database
 cases were NOT EXECUTED. No failed assertion, test input, or tolerance was changed.
 
-E0 failing L2 observations include15.000000953674316 versus exact15.0 and
-30.000001907348633 versus30.0; maximum shown absolute difference7.6293945e-06.
-The strict L2 generator uses integer Pythagorean directions[4,...,3] (or[1] for d1),
+E0 failing L2 observations include 15.000000953674316 versus exact15.0 and
+30.000001907348633 versus30.0; maximum shown absolute difference 7.6293945e-06.
+The strict L2 generator uses integer Pythagorean directions [4,...,3] (or[1] for d1),
 so mathematical true distances are representable integers. E3 this does not by itself
 prove the Metal sqrt implementation must be correctly rounded with zero ULP error.
 The original zero-tolerance assumption is unresolved; a DIFFERENT agent must determine
@@ -114,7 +117,7 @@ claimed as a confirmed implementation bug. Original failing probe is retained be
 
 E2 GAP-P0-M-901, P1/T1, owner orchestrator: existing C++ parity uses `elips::distance`
 (MetalRealKernelParityTest.cpp:94), same GPU output for selection(:113), and elips CPU
-index/code paths in BF/IVF tests. Their constants6e-3 lack a mathematical derivation in
+index/code paths in BF/IVF tests. Their constants 6e-3 lack a mathematical derivation in
 those files. This is differential coverage, not independent semantic ground truth.
 It is not a claim the tolerance value is intrinsically invalid. Existing tests were preserved.
 E2 Python large BF test also ignores returned distances at test_bf_knn_large.py:50/:61;
@@ -124,7 +127,7 @@ NumPy label optimality alone does not establish the public returned-distance con
 
 E0 exclusive atomic gpu-lock covered the independent full CTest and NumPy probe,
 released in finally. No Metal/performance test overlapped another GPU wave. Benchmark
-binaries compiled at E1 but were never executed; suite elapsed52.11seconds is not a
+binaries compiled at E1 but were never executed; suite elapsed 52.11 seconds is not a
 performance measurement. No source/test/FAISS file was edited.
 
 E3 broad Metal parity, cosine, remaining L2 dimensions/empty battery, lifecycle1000,
