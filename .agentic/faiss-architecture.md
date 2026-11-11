@@ -11,9 +11,9 @@ claims:
   - claim: Metric orientation, range membership and finite padding are concrete-layer contracts.
     evidence_level: E2
     evidence: findings/faiss-core.md; findings/faiss-search.md
-  - claim: Training and wrapper ownership are explicit; concurrent state and mutation require caller-level isolation.
+  - claim: Training and wrapper ownership are explicit; ThreadedIndex confines managed children to owning workers and DistanceComputer requires per-thread instances.
     evidence_level: E2
-    evidence: findings/faiss-training-factory.md; findings/faiss-indexes.md
+    evidence: findings/faiss-training-factory.md; findings/faiss-indexes.md; tmp/faiss/faiss/impl/ThreadedIndex.h:18-43; tmp/faiss/faiss/impl/DistanceComputer.h:14-28
 ---
 
 # FAISS architecture
@@ -47,7 +47,7 @@ higher-is-better. Range comparisons are strict. See training-factory, quantizers
 
 WHY the separation matters: indexes can reuse distance/result machinery and replace storage;
 wrappers can compose behavior; training can fit model state once; IO can instantiate type-specific
-state. Explicit ownership flags, workers and caller buffers remain lifetime/threading contracts,
+state. E2: Explicit ownership flags, workers and caller buffers express specific lifetime/threading contracts,
 not an assertion of universal thread safety. Readers/writers use native fourcc/version branches
 and do not by themselves promise transactional publication or hostile-file safety.
 

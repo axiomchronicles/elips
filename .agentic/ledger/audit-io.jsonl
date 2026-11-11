@@ -1,0 +1,1 @@
+{"ts": "2026-11-11T19:11:07.957641+00:00", "agent": "audit-io", "task": "Phase3 audit-io", "status": "queued", "milestone": "ownership declared afterPhase2gate", "next": "pairedcapability audit/repros", "blockers": [], "evidence": {"ownership": ["worktree findings/audit-io-role report per spec", "root ledger/audit-io.jsonl append", "logs/audit-io/**", "build/audit-io/**"]}}

@@ -1,6 +1,6 @@
 {
-  "phase": 2,
-  "gate": "PHASE1_PASSED_PHASE2_RUNNING",
+  "phase": 3,
+  "gate": "PHASE2_PASSED_PHASE3_RUNNING",
   "mission_complete": false,
   "blockers": [],
   "completed_evidence": [
@@ -51,7 +51,7 @@
     "mutation/coverage/sanitizers/leaks/fuzz",
     "full suite green across three runs"
   ],
-  "resume": "Phase2 read-onlyFAISSreports; no sourcefixesbeforePhase4",
+  "resume": "Phase3paired capabilityaudit; sourcefixeswaitPhase5afterPhase4baseline",
   "stop_reason": null,
   "phase0_gate": {
     "passed": true,
@@ -98,5 +98,19 @@
     "review_commit": "6563d86094e27dd60dd3f48310d5bfa7e69e3771",
     "full_current_regression": "logs/orchestrator/full-regression/merge-phase1-architecture/results.json",
     "scope": "audited source understanding, not correctness/parity"
+  },
+  "phase2_gate": {
+    "passed": true,
+    "reports": 9,
+    "total_claims": 193,
+    "sampled_claims": 44,
+    "syntheses": [
+      "faiss-architecture.md",
+      "faiss-gpu-architecture.md"
+    ],
+    "independent_review": "findings/faiss-synthesis-verification.md",
+    "review_commit": "29cb9e70324d89d8d1f4d72c081579bf755f8c77",
+    "latest_regression": "logs/orchestrator/full-regression/merge-phase2-reference/results.json",
+    "scope": "reference knowledge only, no finalparity/sourcefix"
   }
 }
