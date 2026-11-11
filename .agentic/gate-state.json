@@ -1,23 +1,16 @@
 {
-  "phase": 0,
-  "gate": "RUNNING",
+  "phase": 1,
+  "gate": "PHASE0_PASSED_PHASE1_RUNNING",
   "mission_complete": false,
-  "blockers": [
-    {
-      "gap": "GAP-P0-003",
-      "reason": "compiler installation resolved; elips Metal baseline still pending",
-      "action": "build/run full Metal baselines3x",
-      "authorization_received": true,
-      "installation_exit_code": 0
-    }
-  ],
+  "blockers": [],
   "completed_evidence": [
     "CPU C++ baseline three runs 256/256 zero skips",
     "Python CPU three runs 241/6/17; failures preserved",
     "doctest and mypy failures independently reproduced",
     "FAISS CPU oracle 12-case smoke and 420 independent checks",
     "native Metal device primitive normal/debug validation independently executed",
-    "all reports audited and merged one cluster at a time"
+    "all reports audited and merged one cluster at a time",
+    "E1 Metal108target C++/Pythonbuild; first E0 CTest registered307 with306passed/1skip"
   ],
   "post_merge_checks": {
     "merge-p0-build": {
@@ -58,6 +51,29 @@
     "mutation/coverage/sanitizers/leaks/fuzz",
     "full suite green across three runs"
   ],
-  "resume": "Install Metal component, complete pre-fix CPU/Metal baseline and independent audit; preserve later phase gates",
-  "stop_reason": null
+  "resume": "Phase1 area reports; continue adminwavemonitoring; no source fixes beforePhase4",
+  "stop_reason": null,
+  "phase0_gate": {
+    "passed": true,
+    "basis": [
+      "CPUbuild+Cpp/Pythonbaseline3x,failuresrecorded",
+      "Metalbuild+Cpp/Pythonbaseline3x,skipsrecorded",
+      "FAISSCPUoracleE0+independent420checks",
+      "host/toolchain/devicefacts and actualshadercompile/link",
+      "distinctbaselineverifier306/0/1 andsourcepreservation",
+      "scope-limited132caseindependentNumPyprobe withseparatelyreviewedMSLbound"
+    ],
+    "evidence": [
+      "findings/phase0-build.md",
+      "findings/phase0-metal-build.md",
+      "findings/phase0-metal-verification.md",
+      "findings/phase0-precision-adjudication.md",
+      "logs/p0-metal-verifier/numpy-bf-spec-bound-probe.txt"
+    ],
+    "scope": "baselinegate only, no sourcefix/fullcorrectness/EXITapproval"
+  },
+  "pending_admin_wave": [
+    "full-regression-harness duplicate-JUnit fix+distinctreview",
+    "metadatareportclustermerge and fullcurrentCPU/Metalregression"
+  ]
 }

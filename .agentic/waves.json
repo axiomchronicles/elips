@@ -1,0 +1,132 @@
+{
+  "active_phase": 0,
+  "native_concurrency_cap": 4,
+  "gpu_execution": "serialized through atomic gpu-lock",
+  "phase0_resume": [
+    "p0-metal-resume",
+    "p0-metal-verifier"
+  ],
+  "phase1": {
+    "gate": "Phase0 build+baselines+oracle+environment recorded and audited",
+    "tasks": [
+      {
+        "task_id": "a1-core",
+        "report": "findings/elips-core.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a2-indexes",
+        "report": "findings/elips-indexes.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a3-quantization-training",
+        "report": "findings/elips-quantization-training.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a4-search",
+        "report": "findings/elips-search.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a5-persistence",
+        "report": "findings/elips-persistence.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a6-gpu-common",
+        "report": "findings/elips-gpu-common.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a7-metal",
+        "report": "findings/elips-metal.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a8-cuda",
+        "report": "findings/elips-cuda.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a9-hip",
+        "report": "findings/elips-hip.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      },
+      {
+        "task_id": "a10-bindings-build-tests",
+        "report": "findings/elips-bindings-build-tests.md",
+        "status": "queued",
+        "ownership": "only own report/ledger/logs/worktree"
+      }
+    ],
+    "synthesis": "elips-architecture.md after all reports and claim audits"
+  },
+  "phase2": {
+    "gate": "Phase1 reports/audited architecture",
+    "tasks": [
+      {
+        "task_id": "f1-core",
+        "report": "findings/faiss-core.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f2-indexes",
+        "report": "findings/faiss-indexes.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f3-quantizers",
+        "report": "findings/faiss-quantizers.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f4-search",
+        "report": "findings/faiss-search.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f5-training-factory",
+        "report": "findings/faiss-training-factory.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f6-io",
+        "report": "findings/faiss-io.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f7-gpu-architecture",
+        "report": "findings/faiss-gpu-architecture.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f8-gpu-principles",
+        "report": "findings/faiss-gpu-principles.md",
+        "status": "queued"
+      },
+      {
+        "task_id": "f9-test-patterns",
+        "report": "faiss-test-patterns.md",
+        "status": "queued"
+      }
+    ],
+    "synthesis": [
+      "faiss-architecture.md",
+      "faiss-gpu-architecture.md"
+    ]
+  },
+  "phase3": "paired auditor/devil-advocate per area plus adjudicator; complete capability contract",
+  "phase4": "serialized real pre-fix Metal E2E baseline",
+  "phase5plus": "strict user sequence and mutation/coverage/final gates"
+}

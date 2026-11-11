@@ -8,7 +8,7 @@ Every failure remains preserved. Evidence logs are relative to .agentic/.
 |---|---|---|---|---|---|---|---|
 | GAP-P0-001 | P1 | GPU lifecycle / UNTESTED, hidden reported hang | T0 candidate / T1 tests | E2 | tests/unit/gpu/GpuMemoryManagerTest.cpp:114 unconditional GTEST_SKIP; actual hang NOT EXECUTED | orchestrator | OPEN; skip cannot satisfy final gate |
 | GAP-P0-002 | P2 | Reference provenance / contradicted environment assumption | T1 audit input | E0 | findings/phase0-environment.md; tracked Metal history and package MAC_METAL | orchestrator | RESOLVED for local recorded facts; online authentication NOT VERIFIED |
-| GAP-P0-003 | P1 | Offline Metal toolchain / MISSING | T1 verification prerequisite | E0 | logs/p0-build/metal-build.txt:6 build exits 1; metallib absent | orchestrator | BLOCKED; installation exception unanswered |
+| GAP-P0-003 | P1 | Offline Metal toolchain / MISSING | T1 verification prerequisite | E0 | logs/p0-build/metal-build.txt:6 build exits 1; metallib absent | orchestrator | RESOLVED environment: user-approved installE0; MetalbuildE1 andbaselineE0 recorded |
 | GAP-P0-004 | P2 | Aggregate test coverage / UNTESTED | T1 | E2/E0 | CMakeLists.txt:371 optional Python; expanded CPU baseline captured separately | orchestrator | OPEN; default CTest is not the complete repository suite |
 | GAP-P0-005 | P1 | Metal search tests / UNTESTED | T1 | E2 | tests/integration/gpu/MetalBackendTest.cpp:160 count-only assertions; tests/unit/gpu/TestRecordingBackend.hpp:16 mocks | orchestrator | OPEN; no real semantic parity credit |
 | GAP-P0-006 | P1 | CPU Python bf_knn / MISSING public contract | T1 | E0/E2 | logs/p0-verifier/python-api-failures.txt; bindings/python/elips_python.cpp:3154; README.md:86; _core.pyi:1783 | orchestrator | OPEN; AttributeError, no test edit justified |
@@ -24,3 +24,5 @@ Named actual skips and owners are in the build report, independently checked aga
 three JUnit files. Conditional C++ no-device skips use GAP-P0-010/orchestrator, except the
 unconditional hidden-hang skip GAP-P0-001. No missing CUDA/HIP execution is called a pass;
 compiler inventory achieved no E1. Complete static semantic audits remain pending.
+
+| GAP-P0-M-901 | P1 | Independent truth in Metal parity tests / UNTESTED | T1 | E2 | tests/integration/gpu/MetalRealKernelParityTest.cpp:94/:113 elips distance/GPU-output oracle; full tolerance derivation pending | orchestrator | OPEN; differential comparison alone not semantic truth |
