@@ -14,8 +14,6 @@ Skipped entirely when no runtime Metal device is present.
 
 from __future__ import annotations
 
-import resource
-
 import elips
 import numpy as np
 import pytest
@@ -37,6 +35,8 @@ _XQ = _XB[:8]
 
 
 def _maxrss_bytes() -> int:
+    import resource
+
     # ru_maxrss is bytes on macOS, kibibytes on Linux; we only compare ratios
     # within one process, so the unit cancels out.
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss

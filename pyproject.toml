@@ -1,7 +1,7 @@
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-extend-exclude = [".agentic", "tmp"]
+extend-exclude = [".agentic", "tmp", "*.md"]
 
 [tool.ruff.lint]
 select = [
