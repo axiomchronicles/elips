@@ -227,8 +227,7 @@ def connect(
             elif dev.strip().lower() not in ("cpu", "auto", ""):
                 # CPU-only build: a named GPU backend can only run on CPU.
                 msg = (
-                    f"device {dev!r} requested but ELIPS was built without "
-                    "GPU support"
+                    f"device {dev!r} requested but ELIPS was built without GPU support"
                 )
                 if not fallback:
                     from elips.exceptions import BackendUnavailableError

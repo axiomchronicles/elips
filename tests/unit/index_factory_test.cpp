@@ -100,6 +100,8 @@ TEST(IndexFactoryTest, UnknownSpecThrows) {
                  elips::ConfigError);
     EXPECT_THROW((void)index_factory(4, Metric::euclidean, "HNSWx"),
                  elips::ConfigError);
+    EXPECT_THROW((void)index_factory(2, Metric::euclidean, "IVF64,PQ4294967298"),
+                 elips::ConfigError);
 }
 
 }  // namespace

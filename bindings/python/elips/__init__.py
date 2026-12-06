@@ -15,7 +15,7 @@ Examples::
     >>> import elips
     >>> client = elips.PersistentClient(":memory:", dimension=2)
     >>> docs = client.get_or_create_collection("documents")
-    >>> _ = docs.add(text="alpha design note", metadatas=[{"kind": "design"}])
+    >>> _ = docs.add(documents=["alpha design note"], metadatas=[{"kind": "design"}])
     >>> docs.query(query_texts="alpha", n_results=1)[0].text
     'alpha design note'
     >>> client.close()

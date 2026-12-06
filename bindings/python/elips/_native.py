@@ -42,9 +42,7 @@ has_gpu: bool = hasattr(_core, "GpuDevice")
 def _public_names() -> tuple[str, ...]:
     """Every public symbol the extension exposes, in sorted order."""
 
-    return tuple(
-        sorted(name for name in dir(_core) if not name.startswith("_"))
-    )
+    return tuple(sorted(name for name in dir(_core) if not name.startswith("_")))
 
 
 # Engine internals that used to sit in the public namespace, mapped to the

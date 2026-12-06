@@ -384,7 +384,9 @@ class Collection:
         return removed
 
     @staticmethod
-    def _wants(include: Sequence[str] | None, legacy: bool | None, default: bool) -> bool:
+    def _wants(
+        include: Sequence[str] | None, legacy: bool | None, default: bool
+    ) -> bool:
         if include is not None:
             return "embeddings" in include
         if legacy is not None:
@@ -454,6 +456,21 @@ class Collection:
             lineages,
         )
         if any(value is not None for value in columns):
+            singular = (
+                vector,
+                embedding,
+                text,
+                document,
+                metadata,
+                key,
+                id,
+                chunk,
+                lineage,
+            )
+            if any(value is not None for value in singular):
+                raise ValueError(
+                    "add accepts either column batches or single-record fields, not both"
+                )
             return self._ingest(
                 vectors=embeddings if embeddings is not None else vectors,
                 texts=texts if texts is not None else text_docs,
@@ -494,7 +511,7 @@ class Collection:
         """Overwrite existing records; raise :class:`NotFoundError` if an id is absent."""
         id_list = list(ids)
         for rid in id_list:
-            if self._vault.fetch(rid) is None:
+            if self._vault.fetch(resolve_native_id(rid)) is None:
                 raise NotFoundError(f"update: no record with id {rid!r}")
         result = self.add(
             ids=id_list, embeddings=embeddings, documents=documents, metadatas=metadatas
@@ -610,19 +627,33 @@ class Collection:
             t = txts[i] if txts else None
             if v is not None and t is not None:
                 hits = self._probe_hybrid(
-                    v, t, top=top, where=where, max_distance=max_distance,
-                    lexical_weight=lexical_weight, include_vectors=want,
+                    v,
+                    t,
+                    top=top,
+                    where=where,
+                    max_distance=max_distance,
+                    lexical_weight=lexical_weight,
+                    include_vectors=want,
                 )
             elif v is not None:
                 hits = self._probe(
-                    v, top=top, where=where, max_distance=max_distance,
+                    v,
+                    top=top,
+                    where=where,
+                    max_distance=max_distance,
                     include_vectors=want,
                 )
-            else:
+            elif t is not None:
                 hits = self._probe_text(
-                    t, top=top, where=where, max_distance=max_distance,
-                    include_vectors=want, lexical_weight=lexical_weight,
+                    t,
+                    top=top,
+                    where=where,
+                    max_distance=max_distance,
+                    include_vectors=want,
+                    lexical_weight=lexical_weight,
                 )
+            else:
+                raise ValueError("query requires query_embeddings or query_texts")
             results.append(hits)
         return results[0] if single else results
 
@@ -798,7 +829,10 @@ class Collection:
         """.. deprecated:: use :meth:`query` (``query_embeddings=``)."""
         _deprecated("probe", "query")
         return self._probe(
-            vector, top=top, where=where, max_distance=max_distance,
+            vector,
+            top=top,
+            where=where,
+            max_distance=max_distance,
             include_vectors=include_vectors,
         )
 
@@ -815,8 +849,12 @@ class Collection:
         """.. deprecated:: use :meth:`query` (``query_texts=``)."""
         _deprecated("probe_text", "query")
         return self._probe_text(
-            text, top=top, where=where, max_distance=max_distance,
-            include_vectors=include_vectors, lexical_weight=lexical_weight,
+            text,
+            top=top,
+            where=where,
+            max_distance=max_distance,
+            include_vectors=include_vectors,
+            lexical_weight=lexical_weight,
         )
 
     def probe_hybrid(
@@ -833,8 +871,13 @@ class Collection:
         """.. deprecated:: use :meth:`query` (hybrid: embeddings + texts)."""
         _deprecated("probe_hybrid", "query")
         return self._probe_hybrid(
-            vector, text, top=top, where=where, max_distance=max_distance,
-            lexical_weight=lexical_weight, include_vectors=include_vectors,
+            vector,
+            text,
+            top=top,
+            where=where,
+            max_distance=max_distance,
+            lexical_weight=lexical_weight,
+            include_vectors=include_vectors,
         )
 
     def search(self, text: str, **kwargs: Any) -> list[Hit]:

@@ -25,7 +25,7 @@ cmake --build build -j
 ```
 
 The project version is sourced from a single `project(elips VERSION x.y.z)` line
-in the root `CMakeLists.txt` (currently **1.1.0**); the Python package and
+in the root `CMakeLists.txt` (currently **1.2.0**); the Python package and
 `elips.__version__` read the same line.
 
 ### Build Options

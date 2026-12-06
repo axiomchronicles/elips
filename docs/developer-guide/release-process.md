@@ -13,7 +13,7 @@ ELIPS follows **Semantic Versioning** (SemVer 2.0.0): `MAJOR.MINOR.PATCH`.
 The current version is defined in `CMakeLists.txt`:
 
 ```cmake
-project(elips LANGUAGES CXX VERSION 1.1.0)
+project(elips LANGUAGES CXX VERSION 1.2.0)
 ```
 
 The Python package version should match the C++ project version. It is exposed via `elips.__version__`.

@@ -22,20 +22,21 @@ pip install .
 ```python
 import elips
 
-# Connect to database (either path or ":memory:")
-engine = elips.connect(":memory:", dimension=128)
+# Open an ephemeral in-memory client (or PersistentClient("/path/to/db"))
+client = elips.Client(dimension=128)
 
-# Access or create a documents arena
-arena = engine.arena("documents")
+# Access or create a collection
+collection = client.get_or_create_collection("documents")
 
-# Ingest documents with text and optional metadata
-arena.ingest(
-    texts=["alpha design note", "beta incident runbook"],
-    meta=[{"kind": "design"}, {"kind": "ops"}],
+# Add documents with ids and optional metadata
+collection.add(
+    ids=["doc-1", "doc-2"],
+    documents=["alpha design note", "beta incident runbook"],
+    metadatas=[{"kind": "design"}, {"kind": "ops"}],
 )
 
 # Run semantic search
-for hit in arena.probe_text("alpha", top=2):
+for hit in collection.query(query_texts="alpha", n_results=2):
     print(hit.key, hit.distance, hit.text, hit.meta)
 ```
 

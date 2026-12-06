@@ -34,16 +34,16 @@
 #include "elips/storage/WAL.hpp"
 #include "elips/vector_engine/Metrics.hpp"
 
+#include "elips/gpu_engine/BruteForceKnn.hpp"
 #include "elips/gpu_engine/GpuDeviceInfo.hpp"
+#include "elips/gpu_engine/GpuMetricsSnapshot.hpp"
 
 #ifdef ELIPS_GPU_ENABLED
 #include "elips/gpu_engine/QueryBatcher.hpp"
 #include "elips/gpu_engine/GpuConfig.hpp"
 #include "elips/gpu_engine/GpuDeviceManager.hpp"
 #include "elips/gpu_engine/BackendSelector.hpp"
-#include "elips/gpu_engine/BruteForceKnn.hpp"
 #include "elips/gpu_engine/GpuMemoryManager.hpp"
-#include "elips/gpu_engine/GpuMetricsSnapshot.hpp"
 #include "elips/gpu_engine/GpuBackend.hpp"
 #include "elips/gpu_engine/GpuProfiler.hpp"
 #include "elips/gpu_engine/GpuSearchPipeline.hpp"
@@ -603,7 +603,10 @@ PYBIND11_MODULE(_core, m) {
                                                       elips_error);
     py::register_exception<elips::InvalidVector>(m, "InvalidVector",
                                                   elips_error);
-    py::register_exception<elips::ConfigError>(m, "ConfigError", elips_error);
+    auto config_error =
+        py::register_exception<elips::ConfigError>(m, "ConfigError", elips_error);
+    py::register_exception<elips::NotTrainedError>(m, "NotTrainedError",
+                                                   config_error);
     py::register_exception<elips::NotFound>(m, "NotFound", elips_error);
     py::register_exception<elips::StorageError>(m, "StorageError",
                                                  elips_error);
@@ -1973,28 +1976,6 @@ Returns:
 The returned handle owns the backend independently of any
 :class:`Database`. Close it when done, or use it as a context manager.
 )doc");
-
-    py::class_<elips::gpu::GpuMetricsSnapshot>(m, "GpuMetricsSnapshot")
-        .def(py::init<>())
-        .def_readonly("backend", &elips::gpu::GpuMetricsSnapshot::backend)
-        .def_readonly("device_name", &elips::gpu::GpuMetricsSnapshot::device_name)
-        .def_readonly("device_memory_used_bytes", &elips::gpu::GpuMetricsSnapshot::device_memory_used_bytes)
-        .def_readonly("device_memory_total_bytes", &elips::gpu::GpuMetricsSnapshot::device_memory_total_bytes)
-        .def_readonly("index_build_count", &elips::gpu::GpuMetricsSnapshot::index_build_count)
-        .def_readonly("index_build_time_total_ms", &elips::gpu::GpuMetricsSnapshot::index_build_time_total_ms)
-        .def_readonly("index_build_speedup_vs_cpu_avg", &elips::gpu::GpuMetricsSnapshot::index_build_speedup_vs_cpu_avg)
-        .def_readonly("search_kernel_launches_total", &elips::gpu::GpuMetricsSnapshot::search_kernel_launches_total)
-        .def_readonly("search_p50_latency_us", &elips::gpu::GpuMetricsSnapshot::search_p50_latency_us)
-        .def_readonly("search_p99_latency_us", &elips::gpu::GpuMetricsSnapshot::search_p99_latency_us)
-        .def_readonly("batch_avg_size", &elips::gpu::GpuMetricsSnapshot::batch_avg_size)
-        .def_readonly("batch_coalescing_ratio", &elips::gpu::GpuMetricsSnapshot::batch_coalescing_ratio)
-        .def_readonly("fp16_search_enabled", &elips::gpu::GpuMetricsSnapshot::fp16_search_enabled)
-        .def_readonly("fallback_events_total", &elips::gpu::GpuMetricsSnapshot::fallback_events_total)
-        .def_readonly("kernel_errors_total", &elips::gpu::GpuMetricsSnapshot::kernel_errors_total)
-        .def_readonly("pinned_memory_pool_used_bytes", &elips::gpu::GpuMetricsSnapshot::pinned_memory_pool_used_bytes)
-        .def("__repr__", [](const elips::gpu::GpuMetricsSnapshot& s) {
-            return "<GpuMetricsSnapshot backend=" + s.backend + ">";
-        });
 #else
     // ===================== CPU Fallback Surface for GPU Control =====================
     enum class CpuGpuError {
@@ -2117,6 +2098,28 @@ The returned handle owns the backend independently of any
         return py::none();
     }, py::arg("config") = py::none());
 #endif
+
+    py::class_<elips::gpu::GpuMetricsSnapshot>(m, "GpuMetricsSnapshot")
+        .def(py::init<>())
+        .def_readonly("backend", &elips::gpu::GpuMetricsSnapshot::backend)
+        .def_readonly("device_name", &elips::gpu::GpuMetricsSnapshot::device_name)
+        .def_readonly("device_memory_used_bytes", &elips::gpu::GpuMetricsSnapshot::device_memory_used_bytes)
+        .def_readonly("device_memory_total_bytes", &elips::gpu::GpuMetricsSnapshot::device_memory_total_bytes)
+        .def_readonly("index_build_count", &elips::gpu::GpuMetricsSnapshot::index_build_count)
+        .def_readonly("index_build_time_total_ms", &elips::gpu::GpuMetricsSnapshot::index_build_time_total_ms)
+        .def_readonly("index_build_speedup_vs_cpu_avg", &elips::gpu::GpuMetricsSnapshot::index_build_speedup_vs_cpu_avg)
+        .def_readonly("search_kernel_launches_total", &elips::gpu::GpuMetricsSnapshot::search_kernel_launches_total)
+        .def_readonly("search_p50_latency_us", &elips::gpu::GpuMetricsSnapshot::search_p50_latency_us)
+        .def_readonly("search_p99_latency_us", &elips::gpu::GpuMetricsSnapshot::search_p99_latency_us)
+        .def_readonly("batch_avg_size", &elips::gpu::GpuMetricsSnapshot::batch_avg_size)
+        .def_readonly("batch_coalescing_ratio", &elips::gpu::GpuMetricsSnapshot::batch_coalescing_ratio)
+        .def_readonly("fp16_search_enabled", &elips::gpu::GpuMetricsSnapshot::fp16_search_enabled)
+        .def_readonly("fallback_events_total", &elips::gpu::GpuMetricsSnapshot::fallback_events_total)
+        .def_readonly("kernel_errors_total", &elips::gpu::GpuMetricsSnapshot::kernel_errors_total)
+        .def_readonly("pinned_memory_pool_used_bytes", &elips::gpu::GpuMetricsSnapshot::pinned_memory_pool_used_bytes)
+        .def("__repr__", [](const elips::gpu::GpuMetricsSnapshot& s) {
+            return "<GpuMetricsSnapshot backend=" + s.backend + ">";
+        });
 
     py::class_<elips::DocumentAttachment>(m, "DocumentAttachment")
         .def(py::init<>())
@@ -2949,6 +2952,20 @@ Example:
 #ifdef ELIPS_GPU_ENABLED
         .def("gpu_info", [](const elips::Database& db) { return db.gpu_info(); })
         .def("gpu_stats", [](const elips::Database& db) { return db.gpu_stats(); })
+#else
+        .def("gpu_info", [](const elips::Database&) {
+            elips::gpu::GpuDeviceInfo info;
+            info.name = "CPU Fallback Engine";
+            info.vendor = "Software";
+            info.backend = "cpu";
+            return info;
+        })
+        .def("gpu_stats", [](const elips::Database&) {
+            elips::gpu::GpuMetricsSnapshot stats;
+            stats.backend = "cpu";
+            stats.device_name = "CPU Fallback Engine";
+            return stats;
+        })
 #endif
         .def_property_readonly(
             "config",
@@ -3151,7 +3168,6 @@ Supported specs mirror FAISS token spellings:
     "HNSW<M>".  e.g. ``index_factory(128, "IVF32,Flat")``.
 )doc");
 
-#ifdef ELIPS_GPU_ENABLED
     // Standalone brute-force k-NN over raw arrays -- no index object. Same numpy
     // contract as the Index API: float32/C-contiguous in; (D float32[nq,k],
     // I int64[nq,k]) out with -1 label / +inf distance padding for k > nb.
@@ -3190,6 +3206,7 @@ Supported specs mirror FAISS token spellings:
               // a real Metal device; "auto" uses Metal when present else CPU.
               std::unique_ptr<elips::gpu::GpuBackend> backend;
               if (device == "metal" || device == "auto") {
+#ifdef ELIPS_GPU_ENABLED
                   elips::gpu::GpuDeviceManager mgr;
                   elips::gpu::BackendSelector sel;
                   elips::gpu::GpuConfig cfg;
@@ -3199,6 +3216,7 @@ Supported specs mirror FAISS token spellings:
                       (*chosen)->device_info().backend == "metal") {
                       backend = std::move(*chosen);
                   }
+#endif
                   if (device == "metal" && !backend) {
                       throw py::value_error(
                           "bf_knn: device='metal' requested but no Metal "
@@ -3237,7 +3255,6 @@ Returns ``(D, I)``: float32 distances and int64 row-index labels, each
 ``device`` is 'auto' (Metal when available, else CPU), 'cpu', or 'metal'.
 Cosine assumes L2-normalized inputs, matching the Index API.
 )doc");
-#endif
 
     // =====================  Phase 5 naming aliases  =====================
     // The C++ core already carries the new vocabulary; expose it in Python

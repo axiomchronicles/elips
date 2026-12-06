@@ -133,7 +133,7 @@ def run_elips_flat(elips, xb, xq, dim, gt, k):
     return summarise("ELIPS IndexFlat (cpu)", ids, lat, gt, k, build_s)
 
 
-def run_elips_bf_knn(elips, xb, xq, dim, device, gt, k):
+def run_elips_bf_knn(elips, xb, xq, _dim, device, gt, k):
     def search_one(vec, k):
         _, labels = elips.bf_knn(vec.reshape(1, -1), xb, k, "l2", device)
         return labels[0]
@@ -142,18 +142,23 @@ def run_elips_bf_knn(elips, xb, xq, dim, device, gt, k):
     return summarise(f"ELIPS bf_knn ({device}, 1-query)", ids, lat, gt, k, 0.0)
 
 
-def run_elips_bf_knn_batched(elips, xb, xq, dim, device, gt, k):
+def run_elips_bf_knn_batched(elips, xb, xq, _dim, device, gt, k):
     """One dispatch for the whole query batch — the GPU's intended usage."""
-    elips.bf_knn(xq[:min(20, len(xq))], xb, k, "l2", device)  # warmup
+    elips.bf_knn(xq[: min(20, len(xq))], xb, k, "l2", device)  # warmup
     t = time.perf_counter()
     _, labels = elips.bf_knn(xq, xb, k, "l2", device)
     total_s = time.perf_counter() - t
     ids = [labels[i] for i in range(len(xq))]
     ms = total_s / len(xq) * 1e3  # amortized per query
-    return Result(f"ELIPS bf_knn ({device}, batched)",
-                  recall=recall_at_k(ids, gt, k),
-                  qps=len(xq) / total_s, p50_ms=ms, p99_ms=ms, build_s=0.0,
-                  note="amortized ms/query over one batched call")
+    return Result(
+        f"ELIPS bf_knn ({device}, batched)",
+        recall=recall_at_k(ids, gt, k),
+        qps=len(xq) / total_s,
+        p50_ms=ms,
+        p99_ms=ms,
+        build_s=0.0,
+        note="amortized ms/query over one batched call",
+    )
 
 
 def run_elips_ivf(elips, xb, xq, dim, nlist, nprobe, gt, k):
@@ -166,9 +171,12 @@ def run_elips_ivf(elips, xb, xq, dim, nlist, nprobe, gt, k):
     ids, lat = time_search(_index_searcher(idx), xq, k)
     return summarise(
         f"ELIPS IVFFlat nlist={nlist} nprobe={nprobe} (cpu)",
-        ids, lat, gt, k, build_s,
+        ids,
+        lat,
+        gt,
+        k,
+        build_s,
     )
-
 
 
 # --------------------------------------------------------------------------- #
@@ -202,7 +210,11 @@ def run_faiss_ivf(faiss, xb, xq, dim, nlist, nprobe, gt, k):
     ids, lat = time_search(_faiss_searcher(index), xq, k)
     return summarise(
         f"faiss IVFFlat nlist={nlist} nprobe={nprobe} (cpu)",
-        ids, lat, gt, k, build_s,
+        ids,
+        lat,
+        gt,
+        k,
+        build_s,
     )
 
 
@@ -243,11 +255,29 @@ def run_all(dim, nb, nq, nprobe_sweep, k=K, dataset=None):
             try:
                 results.append(runner(elips, xb, xq, dim, "metal", gt, k))
             except Exception as exc:  # noqa: BLE001 — report, don't fake
-                results.append(Result("ELIPS bf_knn (metal)", 0, 0, 0, 0, 0,
-                                       f"UNAVAILABLE: {type(exc).__name__}: {exc}"))
+                results.append(
+                    Result(
+                        "ELIPS bf_knn (metal)",
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        f"UNAVAILABLE: {type(exc).__name__}: {exc}",
+                    )
+                )
     else:
-        results.append(Result("ELIPS bf_knn (metal)", 0, 0, 0, 0, 0,
-                              "UNAVAILABLE: extension built without GPU"))
+        results.append(
+            Result(
+                "ELIPS bf_knn (metal)",
+                0,
+                0,
+                0,
+                0,
+                0,
+                "UNAVAILABLE: extension built without GPU",
+            )
+        )
 
     # ELIPS IVFFlat nprobe frontier.
     for nprobe in nprobe_sweep:
@@ -264,25 +294,48 @@ def run_all(dim, nb, nq, nprobe_sweep, k=K, dataset=None):
         results.append(run_faiss_flat(faiss, xb, xq, dim, gt, k))
         for nprobe in nprobe_sweep:
             results.append(
-                run_faiss_ivf(faiss, xb, xq, dim, nlist, min(nprobe, nlist),
-                              gt, k)
+                run_faiss_ivf(faiss, xb, xq, dim, nlist, min(nprobe, nlist), gt, k)
             )
     except ImportError:
-        results.append(Result("faiss-cpu", 0, 0, 0, 0, 0,
-                              f"UNAVAILABLE: no faiss wheel for "
-                              f"Python {platform.python_version()}"))
+        results.append(
+            Result(
+                "faiss-cpu",
+                0,
+                0,
+                0,
+                0,
+                0,
+                f"UNAVAILABLE: no faiss wheel for Python {platform.python_version()}",
+            )
+        )
 
-    meta = dict(dim=dim, nb=nb, nq=nq, k=k, gt_s=gt_s, faiss=faiss_ver,
-                gate_ok=gate_ok, elips=elips.__version__,
-                has_gpu=elips.has_gpu, nlist=nlist)
+    meta = {
+        "dim": dim,
+        "nb": nb,
+        "nq": nq,
+        "k": k,
+        "gt_s": gt_s,
+        "faiss": faiss_ver,
+        "gate_ok": gate_ok,
+        "elips": elips.__version__,
+        "has_gpu": elips.has_gpu,
+        "nlist": nlist,
+    }
     return results, meta
 
 
 def _row(r: Result) -> list[str]:
     if r.note.startswith("UNAVAILABLE"):
         return [r.name, "-", "-", "-", "-", "-", r.note]
-    return [r.name, f"{r.recall:.3f}", f"{r.qps:,.0f}", f"{r.p50_ms:.3f}",
-            f"{r.p99_ms:.3f}", f"{r.build_s:.2f}", r.note]
+    return [
+        r.name,
+        f"{r.recall:.3f}",
+        f"{r.qps:,.0f}",
+        f"{r.p50_ms:.3f}",
+        f"{r.p99_ms:.3f}",
+        f"{r.build_s:.2f}",
+        r.note,
+    ]
 
 
 HEAD = ["config", f"recall@{K}", "QPS", "p50 ms", "p99 ms", "build s", "note"]
@@ -291,9 +344,14 @@ HEAD = ["config", f"recall@{K}", "QPS", "p50 ms", "p99 ms", "build s", "note"]
 def print_table(results, meta):
     rows = [HEAD] + [_row(r) for r in results]
     w = [max(len(row[i]) for row in rows) for i in range(len(HEAD))]
-    line = lambda row: "  ".join(c.ljust(w[i]) for i, c in enumerate(row))
-    print(f"\nELIPS ANN benchmark  dim={meta['dim']} nb={meta['nb']:,} "
-          f"nq={meta['nq']:,} k={meta['k']}  (metric=L2)")
+
+    def line(row):
+        return "  ".join(c.ljust(w[i]) for i, c in enumerate(row))
+
+    print(
+        f"\nELIPS ANN benchmark  dim={meta['dim']} nb={meta['nb']:,} "
+        f"nq={meta['nq']:,} k={meta['k']}  (metric=L2)"
+    )
     print(line(rows[0]))
     print("  ".join("-" * x for x in w))
     for row in rows[1:]:
@@ -337,7 +395,7 @@ def write_doc(results, meta, path):
         md_row(HEAD),
         md_row(["---"] * len(HEAD)),
     ]
-    lines += [md_row([c.replace('|', '/') for c in _row(r)]) for r in results]
+    lines += [md_row([c.replace("|", "/") for c in _row(r)]) for r in results]
     lines += [
         "",
         "## Notes",
@@ -345,7 +403,7 @@ def write_doc(results, meta, path):
     ]
     if not meta["gate_ok"]:
         lines += [
-            f"- **Exact-Flat sanity gate FAILED.** ELIPS `index=\"exact\"` via the "
+            f'- **Exact-Flat sanity gate FAILED.** ELIPS `index="exact"` via the '
             f"Python `Collection.query` path did not reach recall@{meta['k']} == 1.0 "
             f"against the numpy L2 oracle at nb={meta['nb']}: its candidate pool is "
             f"non-exhaustive at scale (recall is index-type- and `ef_search`-"
@@ -358,10 +416,10 @@ def write_doc(results, meta, path):
         "engine is measured the same way; batched search (`search(xq, k)` over "
         "all queries at once) would raise QPS further for every engine.",
         "- ELIPS and faiss both use the FAISS-style Index API "
-        "(`IndexFlat`/`IndexIVFFlat`, `metric=\"l2\"`); labels are row indices, "
+        '(`IndexFlat`/`IndexIVFFlat`, `metric="l2"`); labels are row indices, '
         "so recall is measured against the same numpy L2 ground truth.",
         "- `ELIPS bf_knn (metal)` is the Apple-GPU exact brute-force path "
-        "(`elips.bf_knn(..., device=\"metal\")`), no index build.",
+        '(`elips.bf_knn(..., device="metal")`), no index build.',
         "",
     ]
     with open(path, "w") as fh:
@@ -383,19 +441,25 @@ def _hw():
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--smoke", action="store_true",
-                   help="fast CI size: dim=64 nb=10k nq=200")
-    p.add_argument("--full", action="store_true",
-                   help="dim=128 nb=100k nq=1000")
+    p.add_argument(
+        "--smoke", action="store_true", help="fast CI size: dim=64 nb=10k nq=200"
+    )
+    p.add_argument("--full", action="store_true", help="dim=128 nb=100k nq=1000")
     p.add_argument("--dim", type=int)
     p.add_argument("--nb", type=int)
     p.add_argument("--nq", type=int)
     p.add_argument("--out", default="docs/_redesign/_benchmarks.md")
     p.add_argument("--no-doc", action="store_true", help="skip writing the doc")
-    p.add_argument("--strict-gate", action="store_true",
-                   help="exit non-zero if the exact-Flat sanity gate fails")
-    p.add_argument("--sift1m", action="store_true",
-                   help="use the SIFT1M corpus (downloads once; random if offline)")
+    p.add_argument(
+        "--strict-gate",
+        action="store_true",
+        help="exit non-zero if the exact-Flat sanity gate fails",
+    )
+    p.add_argument(
+        "--sift1m",
+        action="store_true",
+        help="use the SIFT1M corpus (downloads once; random if offline)",
+    )
     args = p.parse_args(argv)
 
     if args.full:
@@ -414,8 +478,10 @@ def main(argv=None):
 
         dataset = sift1m()
         if dataset is None:
-            print("SIFT1M unavailable (offline / not cached) — using random data",
-                  file=sys.stderr)
+            print(
+                "SIFT1M unavailable (offline / not cached) — using random data",
+                file=sys.stderr,
+            )
         else:
             nprobe_sweep = (1, 8, 32, 128)
 
@@ -433,7 +499,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
-
-

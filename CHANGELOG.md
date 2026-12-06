@@ -6,6 +6,8 @@ All notable changes to ELIPS are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-06
+
 > Re-architecture toward a FAISS-grade, Chroma-friendly API. See `MIGRATION.md`.
 
 ### Added
@@ -58,6 +60,20 @@ All notable changes to ELIPS are documented here. Format follows
 - Old public names in all four surfaces (see `MIGRATION.md`); removal scheduled next minor.
 
 ### Fixed
+- Serialize `MetalBackend` compute pipeline cache lookup and shutdown with a mutex,
+  preventing concurrent reader data races and crashes during Metal search.
+- Preserve existing on-disk snapshot/segment files by abandoning partially opened
+  `Database` handles when `elips::open()` throws during load or WAL replay.
+- Implement `IndexFlat::reset()` and `IndexHNSW::reset()`, add `uint32_t` bounds
+  validation for `PQ<M>` in `IndexFactory`, check vector dimensions before narrowing in
+  `Collection::prepare()`, and accumulate norm-squared in `double` in `Vector`.
+- Expose native `NotTrainedError`, `bf_knn` (with CPU fallback), and
+  `Database.gpu_info()`/`gpu_stats()` in CPU-only Python builds; route
+  `Collection.update()` string IDs through deterministic mapping; reject mixed
+  singular/column kwargs in `Collection.add()`.
+- Bundle `elips_kernels.metallib` alongside `_core` in macOS wheels, include `cmake/`
+  in Python `core_src` sdists cleanly without leaking host binaries, and separate pure
+  host `CudaBackend.cpp` compilation from CUDA device kernels.
 
 ---
 
@@ -84,6 +100,20 @@ All notable changes to ELIPS are documented here. Format follows
   no-flags Linux build does not enable the GPU engine.
 
 ### Fixed
+- Serialize `MetalBackend` compute pipeline cache lookup and shutdown with a mutex,
+  preventing concurrent reader data races and crashes during Metal search.
+- Preserve existing on-disk snapshot/segment files by abandoning partially opened
+  `Database` handles when `elips::open()` throws during load or WAL replay.
+- Implement `IndexFlat::reset()` and `IndexHNSW::reset()`, add `uint32_t` bounds
+  validation for `PQ<M>` in `IndexFactory`, check vector dimensions before narrowing in
+  `Collection::prepare()`, and accumulate norm-squared in `double` in `Vector`.
+- Expose native `NotTrainedError`, `bf_knn` (with CPU fallback), and
+  `Database.gpu_info()`/`gpu_stats()` in CPU-only Python builds; route
+  `Collection.update()` string IDs through deterministic mapping; reject mixed
+  singular/column kwargs in `Collection.add()`.
+- Bundle `elips_kernels.metallib` alongside `_core` in macOS wheels, include `cmake/`
+  in Python `core_src` sdists cleanly without leaking host binaries, and separate pure
+  host `CudaBackend.cpp` compilation from CUDA device kernels.
 
 - **GPU suballocator no longer leaks the remainder of reused blocks, and the
   free list coalesces [F9].** The best-fit path returned an oversized free block
@@ -192,5 +222,6 @@ All notable changes to ELIPS are documented here. Format follows
 
 ---
 
-[Unreleased]: https://github.com/axiomchronicles/elips/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/axiomchronicles/elips/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/axiomchronicles/elips/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/axiomchronicles/elips/releases/tag/v1.1.0

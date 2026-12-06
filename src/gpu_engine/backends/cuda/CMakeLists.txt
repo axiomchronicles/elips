@@ -25,7 +25,7 @@ set(CMAKE_CUDA_STANDARD 20)
 set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 
 add_library(elips_gpu_cuda STATIC
-    CudaBackend.cu
+    CudaBackend.cpp
     kernels/elips_cuda_kernels.cu
 )
 

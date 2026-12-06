@@ -23,22 +23,28 @@ public:
     [[nodiscard]] bool empty() const noexcept { return values_.empty(); }
 
     [[nodiscard]] float magnitude() const noexcept {
-        float sum = 0.0F;
+        double sum = 0.0;
         for (const float v : values_) {
-            sum += v * v;
+            const double dv = static_cast<double>(v);
+            sum += dv * dv;
         }
-        return std::sqrt(sum);
+        return static_cast<float>(std::sqrt(sum));
     }
 
     // Returns an L2-normalized copy. Zero vectors are returned unchanged.
     [[nodiscard]] Vector normalized() const {
-        const float mag = magnitude();
-        if (mag == 0.0F) {
+        double sum = 0.0;
+        for (const float v : values_) {
+            const double dv = static_cast<double>(v);
+            sum += dv * dv;
+        }
+        const double mag = std::sqrt(sum);
+        if (mag == 0.0) {
             return *this;
         }
         std::vector<float> out(values_.size());
         for (std::size_t i = 0; i < values_.size(); ++i) {
-            out[i] = values_[i] / mag;
+            out[i] = static_cast<float>(static_cast<double>(values_[i]) / mag);
         }
         return Vector{std::move(out)};
     }

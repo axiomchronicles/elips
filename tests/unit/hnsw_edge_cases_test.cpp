@@ -133,4 +133,20 @@ TEST_F(HnswEdgeTest, InsertionOrderDoesNotAffectSize) {
     EXPECT_EQ(idx.ntotal(), 100U);
 }
 
+TEST_F(HnswEdgeTest, ResetClearsGraph) {
+    auto idx = make_index(2);
+    idx.add_with_ids(r(), std::vector<float>{0.0F, 0.0F});
+    ASSERT_EQ(idx.ntotal(), 1U);
+
+    idx.reset();
+    EXPECT_EQ(idx.ntotal(), 0U);
+    EXPECT_TRUE(idx.search(std::vector<float>{0.0F, 0.0F}, 1).empty());
+
+    const RecordID fresh = r();
+    idx.add_with_ids(fresh, std::vector<float>{3.0F, 4.0F});
+    const auto hits = idx.search(std::vector<float>{0.0F, 0.0F}, 1);
+    ASSERT_EQ(hits.size(), 1U);
+    EXPECT_EQ(hits[0].first, fresh);
+}
+
 }  // namespace

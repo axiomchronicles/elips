@@ -92,7 +92,7 @@ python3 -c "import elips; print('version:', elips.__version__)"
 Expected output:
 
 ```
-version: 1.1.0
+version: 1.2.0
 ```
 
 ### Check GPU Availability

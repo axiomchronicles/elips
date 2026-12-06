@@ -69,7 +69,7 @@ packages = [
     "elips.storage",
 ]
 package-dir = {"" = "."}
-package-data = {"elips" = ["py.typed", "_core.pyi"]}
+package-data = {"elips" = ["py.typed", "_core.pyi", "*.metallib"]}
 
 [tool.ruff]
 line-length = 88
@@ -111,7 +111,7 @@ combine-as-imports = true
 "**/database/*.py" = ["E501"]
 "**/gpu/*.py" = ["E501"]
 "**/records/*.py" = ["E501"]
-"**/_core.pyi" = ["E501", "N818"]
+"**/_core.pyi" = ["E501", "N802", "N803", "N818"]
 "**/setup.py" = ["E501"]
 "**/test.py" = ["E501"]
 "**/tests/**/*.py" = ["E501"]

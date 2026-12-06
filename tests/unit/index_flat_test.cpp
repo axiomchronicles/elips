@@ -73,4 +73,22 @@ TEST(IndexFlatTest, SearchRejectsDimensionMismatch) {
                  elips::DimensionMismatch);
 }
 
+TEST(IndexFlatTest, ResetClearsStoredVectors) {
+    IndexFlat index(Metric::euclidean, 2);
+    const RecordID old_id = make_id();
+    index.add_with_ids(old_id, std::vector<float>{0.0F, 0.0F});
+    ASSERT_EQ(index.ntotal(), 1U);
+
+    index.reset();
+    EXPECT_EQ(index.ntotal(), 0U);
+    EXPECT_TRUE(index.search(std::vector<float>{0.0F, 0.0F}, 1).empty());
+
+    const RecordID new_id = make_id();
+    index.add_with_ids(new_id, std::vector<float>{3.0F, 4.0F});
+    const auto hits = index.search(std::vector<float>{0.0F, 0.0F}, 1);
+    ASSERT_EQ(hits.size(), 1U);
+    EXPECT_EQ(hits[0].first, new_id);
+    EXPECT_FLOAT_EQ(hits[0].second, 5.0F);
+}
+
 }  // namespace

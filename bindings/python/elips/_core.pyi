@@ -52,6 +52,9 @@ class InvalidVector(ElipsError):
 class ConfigError(ElipsError):
     """Configuration is invalid or conflicts with persisted identity."""
 
+class NotTrainedError(ConfigError):
+    """An IVF-family index was used before train() learned its coarse quantizer."""
+
 class NotFound(ElipsError):
     """Requested record/vault does not exist."""
 
@@ -865,7 +868,7 @@ class Vault:
     ) -> QueryPlan:
         """Return the planner decision for a query shape."""
 
-    def fetch(self, id: str) -> dict[str, Any] | None:
+    def fetch(self, id: str) -> StoredRecord | None:
         """Fetch a record's full data by ID.
 
         Returns:
@@ -881,7 +884,7 @@ class Vault:
         where: Filter = ...,
         offset: int = ...,
         limit: int = ...,
-    ) -> list[dict[str, Any]]:
+    ) -> list[StoredRecord]:
         """Iterate records matching a filter in insertion order.
 
         Args:
@@ -1791,7 +1794,7 @@ def bf_knn(
 
     Returns ``(D, I)``: float32 distances and int64 row-index labels, each
     ``(nq, k)``, with -1 / +inf padding for ``k > nb``. ``device`` is
-    'auto', 'cpu', or 'metal'. Present only in GPU-enabled builds.
+    'auto', 'cpu', or 'metal'.
     """
 
 # -- Phase 5 naming aliases ---------------------------------------------------
@@ -1800,4 +1803,3 @@ def bf_knn(
 Collection = Vault
 CollectionInfo = VaultInfo
 TransactionCollection = TransactionVault
-

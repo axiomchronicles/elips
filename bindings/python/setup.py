@@ -31,7 +31,7 @@ VENDORED_DIR = CURRENT_DIR / "core_src"
 # benchmarks, and test suites are excluded deliberately: this build always
 # passes -DELIPS_BUILD_{CLI,BENCH,TESTS}=OFF, so CMake never descends into
 # them, and shipping them would only enlarge the sdist.
-VENDORED_PATHS = ("CMakeLists.txt", "include", "src")
+VENDORED_PATHS = ("CMakeLists.txt", "cmake", "include", "src")
 
 
 def _is_development_checkout(root: Path) -> bool:

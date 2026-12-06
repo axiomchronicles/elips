@@ -261,6 +261,19 @@ void IndexHNSW::remove(const RecordID& id) {
     }
 }
 
+void IndexHNSW::reset() {
+    data_.clear();
+    codes_.clear();
+    ids_.clear();
+    deleted_.clear();
+    node_levels_.clear();
+    links_.clear();
+    id_to_node_.clear();
+    entry_point_ = -1;
+    max_level_ = -1;
+    deleted_count_ = 0;
+}
+
 void IndexHNSW::vacuum() {
     if (deleted_count_ == 0) {
         return;

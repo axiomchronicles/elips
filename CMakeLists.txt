@@ -3,7 +3,7 @@ if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
 endif()
 
 cmake_minimum_required(VERSION 3.24)
-project(elips LANGUAGES CXX VERSION 1.1.0)
+project(elips LANGUAGES CXX VERSION 1.2.0)
 # ^ project(VERSION) is the SINGLE SOURCE OF TRUTH for the ELIPS version.
 # The Python extension receives it as the ELIPS_VERSION compile definition
 # (see pybind section) and bindings/python/setup.py scrapes it from this line,
@@ -151,6 +151,7 @@ add_library(elips_core
     src/IndexIVFPQ.cpp
     src/IndexIVFScalarQuantizer.cpp
     src/IndexFactory.cpp
+    src/gpu_engine/BruteForceKnn.cpp
     src/quant_engine/KMeans.cpp
     src/quant_engine/Quantizer.cpp
     src/quant_engine/ProductQuantizer.cpp
@@ -432,6 +433,14 @@ if(ELIPS_ENABLE_PYTHON)
             LIBRARY_OUTPUT_DIRECTORY_${CMAKE_BUILD_TYPE_UPPER} "${ELIPS_PYTHON_OUTPUT_DIR}"
             RUNTIME_OUTPUT_DIRECTORY_${CMAKE_BUILD_TYPE_UPPER} "${ELIPS_PYTHON_OUTPUT_DIR}"
             ARCHIVE_OUTPUT_DIRECTORY_${CMAKE_BUILD_TYPE_UPPER} "${ELIPS_PYTHON_OUTPUT_DIR}"
+        )
+    endif()
+    if(APPLE AND ELIPS_ENABLE_METAL AND ELIPS_GPU_ENABLED AND ELIPS_METAL_LIB)
+        add_custom_command(TARGET elips_pymodule POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${ELIPS_METAL_LIB}"
+                "${ELIPS_PYTHON_OUTPUT_DIR}/elips_kernels.metallib"
+            COMMENT "Copying elips_kernels.metallib alongside Python extension"
         )
     endif()
 endif()

@@ -6,5 +6,7 @@ include pyproject.toml
 include setup.py
 global-exclude *.pyc
 global-exclude *.so
+global-exclude *.pyd
 global-exclude *.dylib
 global-exclude *.dll
+global-exclude *.metallib

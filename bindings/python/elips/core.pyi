@@ -52,6 +52,7 @@ from ._core import (
     LockConflict as LockConflict,
     Metric as Metric,
     NotFound as NotFound,
+    NotTrainedError as NotTrainedError,
     ParseError as ParseError,
     PqSnapshot as PqSnapshot,
     QuantParams as QuantParams,

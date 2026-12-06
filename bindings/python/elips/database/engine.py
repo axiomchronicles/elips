@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import os
 from types import TracebackType
-from typing import Self
+from typing import Any, Self
 
 from elips._internal.protocols import Embedder
 from elips._native import Config, Database, replay_wal
@@ -149,8 +149,8 @@ class Engine:
         self,
         name: str,
         *,
-        metadata: object = None,
-        configuration: object = None,
+        metadata: object = None,  # noqa: ARG002
+        configuration: object = None,  # noqa: ARG002
         embedder: Embedder | None = None,
     ) -> Collection:
         """Return the named collection, creating it on first write (Chroma).
@@ -164,8 +164,8 @@ class Engine:
         self,
         name: str,
         *,
-        metadata: object = None,
-        configuration: object = None,
+        metadata: object = None,  # noqa: ARG002
+        configuration: object = None,  # noqa: ARG002
         embedder: Embedder | None = None,
     ) -> Collection:
         """Create a new collection; raise if one with ``name`` already exists."""
@@ -195,7 +195,7 @@ class Engine:
         """Chroma database reset -- not supported by ELIPS."""
         raise NotImplementedError("reset is not supported")
 
-    def query_eql(self, eql: str, bindings: dict | None = None) -> object:
+    def query_eql(self, eql: str, bindings: dict[str, Any] | None = None) -> object:
         """Execute an EQL statement against the native handle."""
         return self._db.query(eql, bindings or {})
 

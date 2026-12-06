@@ -1,6 +1,7 @@
 #include "elips/index_engine/IndexFactory.hpp"
 
 #include <charconv>
+#include <limits>
 #include <string>
 
 #include "elips/domain/Errors.hpp"
@@ -87,6 +88,10 @@ std::unique_ptr<Index> index_factory(std::uint16_t dimension, Metric metric,
             // "IVF<nlist>,PQ<M>" -> IVFPQ with pq_dim=M, 8-bit codes. The ctor
             // rejects an M that does not divide the dimension.
             const std::size_t m = parse_uint(sub, "PQ", std::string_view::npos);
+            if (m > std::numeric_limits<std::uint32_t>::max()) {
+                throw ConfigError{"index_factory: PQ subspace count out of range in '" +
+                                  std::string(spec) + "'"};
+            }
             return std::make_unique<IndexIVFPQ>(
                 metric, dimension, nlist, static_cast<std::uint32_t>(m));
         }

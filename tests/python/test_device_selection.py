@@ -8,9 +8,8 @@ with a warning instead.
 
 from __future__ import annotations
 
-import pytest
-
 import elips
+import pytest
 
 
 def _has_metal() -> bool:
@@ -48,23 +47,17 @@ def test_device_metal_uses_gpu():
 
 def test_absent_backend_raises_backend_unavailable():
     # No CUDA on the Metal/CPU hosts this suite runs on.
-    if elips._has_gpu and "cuda" in {
-        d.backend for d in elips.gpu_devices()
-    }:
+    if elips._has_gpu and "cuda" in {d.backend for d in elips.gpu_devices()}:
         pytest.skip("a CUDA device is actually present")
     with pytest.raises(elips.BackendUnavailableError):
         elips.connect(":memory:", dimension=2, device="cuda:0")
 
 
 def test_absent_backend_with_fallback_demotes_to_cpu_with_warning():
-    if elips._has_gpu and "cuda" in {
-        d.backend for d in elips.gpu_devices()
-    }:
+    if elips._has_gpu and "cuda" in {d.backend for d in elips.gpu_devices()}:
         pytest.skip("a CUDA device is actually present")
     with pytest.warns(UserWarning):
-        db = elips.connect(
-            ":memory:", dimension=2, device="cuda:0", fallback=True
-        )
+        db = elips.connect(":memory:", dimension=2, device="cuda:0", fallback=True)
     try:
         assert _backend_of(db) == "cpu"
     finally:

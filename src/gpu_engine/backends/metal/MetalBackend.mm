@@ -12,6 +12,7 @@
 #include <dlfcn.h>
 #include <cstdint>
 #include <cstring>
+#include <mutex>
 #include <string>
 #include <unordered_map>
 
@@ -26,11 +27,13 @@ struct MetalBackend::Impl {
     id<MTLCommandQueue> queue;
     id<MTLLibrary> library;
     std::unordered_map<std::string, id<MTLComputePipelineState>> pipelines;
+    std::mutex pipeline_mutex;
     GpuDeviceInfo info;
     bool initialized{false};
     bool has_unified_memory{false};
 
     id<MTLComputePipelineState> pipeline(const std::string& name) {
+        std::lock_guard<std::mutex> lock(pipeline_mutex);
         auto it = pipelines.find(name);
         if (it != pipelines.end()) return it->second;
         id<MTLFunction> fn = [library newFunctionWithName:@(name.c_str())];
@@ -131,7 +134,10 @@ std::expected<void, GpuError> MetalBackend::initialize(const GpuConfig& /*config
 }
 
 void MetalBackend::shutdown() noexcept {
-    impl_->pipelines.clear();
+    {
+        std::lock_guard<std::mutex> lock(impl_->pipeline_mutex);
+        impl_->pipelines.clear();
+    }
     impl_->library = nil;
     impl_->queue = nil;
     impl_->device = nil;

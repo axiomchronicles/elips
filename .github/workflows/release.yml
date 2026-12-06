@@ -33,7 +33,7 @@ jobs:
       - name: Prepare self-contained bindings directory
         shell: bash
         run: |
-          python3 -c "import shutil; from pathlib import Path; root = Path('bindings/python'); repo = Path('.'); src_copy = root / 'core_src'; src_copy.mkdir(exist_ok=True); [shutil.copytree(repo / d, src_copy / d, dirs_exist_ok=True) for d in ['src', 'include', 'cli', 'benchmarks', 'tests'] if (repo / d).exists()]; shutil.copy2(repo / 'CMakeLists.txt', src_copy / 'CMakeLists.txt')"
+          python3 -c "import shutil; from pathlib import Path; root = Path('bindings/python'); repo = Path('.'); src_copy = root / 'core_src'; shutil.rmtree(src_copy, ignore_errors=True); src_copy.mkdir(exist_ok=True); [shutil.copytree(repo / d, src_copy / d, dirs_exist_ok=True) for d in ['src', 'include', 'cmake'] if (repo / d).exists()]; shutil.copy2(repo / 'CMakeLists.txt', src_copy / 'CMakeLists.txt'); (src_copy / 'bindings' / 'python').mkdir(parents=True, exist_ok=True); shutil.copy2(root / 'elips_python.cpp', src_copy / 'bindings' / 'python' / 'elips_python.cpp')"
 
       - name: Install cibuildwheel
         run: python -m pip install cibuildwheel==2.22.0
@@ -49,6 +49,7 @@ jobs:
           CIBW_ENVIRONMENT_MACOS: "MACOSX_DEPLOYMENT_TARGET=10.15"
           CIBW_MANYLINUX_X86_64_IMAGE: "manylinux_2_28"
           CIBW_MANYLINUX_AARCH64_IMAGE: "manylinux_2_28"
+          CIBW_TEST_COMMAND: 'python -c "import elips, numpy as np; c = elips.Client(dimension=4); col = c.get_or_create_collection(''t''); col.add(ids=[''a''], embeddings=[[1,0,0,0]]); assert col.count() == 1; c.close(); _, idx = elips.bf_knn(np.array([[1,0]], dtype=np.float32), np.array([[1,0],[0,1]], dtype=np.float32), 1, ''l2'', ''auto''); assert int(idx[0, 0]) == 0"'
 
       - uses: actions/upload-artifact@v4
         with:
@@ -68,7 +69,7 @@ jobs:
 
       - name: Prepare self-contained bindings directory
         run: |
-          python3 -c "import shutil; from pathlib import Path; root = Path('bindings/python'); repo = Path('.'); src_copy = root / 'core_src'; src_copy.mkdir(exist_ok=True); [shutil.copytree(repo / d, src_copy / d, dirs_exist_ok=True) for d in ['src', 'include', 'cli', 'benchmarks', 'tests'] if (repo / d).exists()]; shutil.copy2(repo / 'CMakeLists.txt', src_copy / 'CMakeLists.txt')"
+          python3 -c "import shutil; from pathlib import Path; root = Path('bindings/python'); repo = Path('.'); src_copy = root / 'core_src'; shutil.rmtree(src_copy, ignore_errors=True); src_copy.mkdir(exist_ok=True); [shutil.copytree(repo / d, src_copy / d, dirs_exist_ok=True) for d in ['src', 'include', 'cmake'] if (repo / d).exists()]; shutil.copy2(repo / 'CMakeLists.txt', src_copy / 'CMakeLists.txt'); (src_copy / 'bindings' / 'python').mkdir(parents=True, exist_ok=True); shutil.copy2(root / 'elips_python.cpp', src_copy / 'bindings' / 'python' / 'elips_python.cpp')"
 
       - name: Install build
         run: python -m pip install build

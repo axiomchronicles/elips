@@ -8,9 +8,8 @@ from __future__ import annotations
 
 import sys
 
-import numpy as np
-
 import elips
+import numpy as np
 
 RNG = np.random.default_rng(1234)
 
@@ -146,6 +145,23 @@ def test_index_factory() -> None:
     flat = elips.index_factory(d, "Flat")
     flat.add(xb)
     assert flat.ntotal == 2000
+
+
+def test_untrained_ivf_raises_not_trained_error() -> None:
+    d = 8
+    xb = _data(4, d)
+    xq = _data(1, d)
+    for idx in (
+        elips.IndexIVFFlat(d, 4, metric="l2"),
+        elips.IndexIVFPQ(d, 4, 2, metric="l2"),
+        elips.IndexIVFScalarQuantizer(d, 4, metric="l2"),
+    ):
+        for op in (lambda i=idx: i.add(xb), lambda i=idx: i.search(xq, 1)):
+            try:
+                op()
+                raise AssertionError("expected NotTrainedError before train()")
+            except elips.NotTrainedError as exc:
+                assert isinstance(exc, elips.ConfigError)
 
 
 def main() -> int:

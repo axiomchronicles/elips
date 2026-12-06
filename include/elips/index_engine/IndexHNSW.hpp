@@ -44,6 +44,7 @@ public:
 
     void add_with_ids(const RecordID& id, std::span<const float> vector) override;
     void remove(const RecordID& id) override;
+    void reset() override;
     [[nodiscard]] std::vector<Hit> search(std::span<const float> query,
                                           std::size_t k) const override;
 

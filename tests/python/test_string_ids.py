@@ -137,6 +137,37 @@ def test_persistent_roundtrip_across_reopen() -> None:
     print("  PASS test_persistent_roundtrip_across_reopen")
 
 
+def test_update_by_string_id() -> None:
+    client = _client()
+    docs = client.get_or_create_collection("docs")
+    docs.add(
+        ids=["doc-1"],
+        embeddings=[[1.0, 0.0, 0.0]],
+        metadatas=[{"v": 1}],
+    )
+    updated = docs.update(
+        ids=["doc-1"],
+        embeddings=[[0.0, 1.0, 0.0]],
+        metadatas=[{"v": 2}],
+    )
+    assert updated == ["doc-1"]
+    row = docs.get(ids=["doc-1"])[0]
+    assert row.key == "doc-1"
+    assert row.meta == {"v": 2}
+    try:
+        docs.update(ids=["missing-id"], embeddings=[[0.0, 0.0, 1.0]])
+        raise AssertionError("expected NotFoundError for missing string id")
+    except elips.NotFoundError:
+        pass
+    try:
+        docs.add(text="orphan", metadatas=[{"v": 1}])
+        raise AssertionError("expected ValueError when mixing singular and column args")
+    except ValueError:
+        pass
+    client.close()
+    print("  PASS test_update_by_string_id")
+
+
 TESTS = [
     test_add_get_roundtrip_string_ids,
     test_query_returns_string_ids,
@@ -145,6 +176,7 @@ TESTS = [
     test_reserved_key_raises,
     test_auto_id_returns_native_hex,
     test_persistent_roundtrip_across_reopen,
+    test_update_by_string_id,
 ]
 
 

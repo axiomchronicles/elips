@@ -53,6 +53,12 @@ void IndexFlat::remove(const RecordID& id) {
     data_.erase(first, first + dimension_);
 }
 
+void IndexFlat::reset() {
+    ids_.clear();
+    data_.clear();
+    codes_.clear();
+}
+
 std::vector<Index::Hit> IndexFlat::search(std::span<const float> query,
                                                std::size_t k) const {
     validate_dimension(query, dimension_, "query");

@@ -12,7 +12,7 @@ hit only needs a fetch when the caller asked for the stored vector. That is why
 from __future__ import annotations
 
 import hashlib
-from typing import cast
+from typing import Any
 
 from elips._native import Result, Vault
 from elips.records.models import Hit, Row
@@ -51,7 +51,7 @@ def resolve_native_id(value: str) -> str:
     return value if is_native_id(value) else derive_record_id(value)
 
 
-def _externalize_id(key: str, meta: dict) -> str:
+def _externalize_id(key: str, meta: dict[str, Any]) -> str:
     """Pop the reserved key from ``meta`` and return the user-visible id.
 
     Falls back to the native ``key`` (e.g. auto-generated records) when the
@@ -87,9 +87,7 @@ def hit_from_result(
 ) -> Hit:
     """Build a :class:`~elips.Hit`, fetching the stored record only if needed."""
 
-    fetched = (
-        cast(StoredRecord | None, vault.fetch(result.id)) if include_vectors else None
-    )
+    fetched = vault.fetch(result.id) if include_vectors else None
     meta = dict(result.data)
     key = _externalize_id(result.id, meta)
     return Hit(

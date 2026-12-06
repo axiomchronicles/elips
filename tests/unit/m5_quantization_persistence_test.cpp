@@ -367,6 +367,53 @@ TEST(M5QuantizationPersistence, NewerOnDiskVersionIsRejected) {
     Config config;
     config.dimension(kDim).metric(Metric::euclidean).segmented_storage(false);
     EXPECT_THROW((void)elips::open(dir.string(), config), elips::StorageError);
+    EXPECT_EQ(read_file(snapshot), bytes);
+
+    // Restoring the valid version proves the failed open preserved original data.
+    const std::uint32_t valid_version = 3U;
+    std::memcpy(bytes.data() + 4, &valid_version, 4);
+    {
+        std::ofstream out(snapshot, std::ios::binary | std::ios::trunc);
+        out.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+    }
+    auto recovered = elips::open(dir.string(), config);
+    EXPECT_EQ(recovered->collection("main").info().count, 5U);
+    recovered->abandon();
+}
+
+TEST(M5QuantizationPersistence, RejectsFutureSegmentVersionPreservingDisk) {
+    const TempDir dir("future_seg");
+    {
+        Config config;
+        config.dimension(kDim).metric(Metric::euclidean).segmented_storage(true);
+        auto db = elips::open(dir.string(), config);
+        populate(db->collection("main"), sample_vectors(5));
+        db->close();
+    }
+
+    const fs::path seg = fs::directory_iterator(dir.path() / "segments")->path();
+    std::string bytes = read_file(seg);
+    const std::uint32_t future = 99U;
+    std::memcpy(bytes.data() + 4, &future, 4);
+    {
+        std::ofstream out(seg, std::ios::binary | std::ios::trunc);
+        out.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+    }
+
+    Config config;
+    config.dimension(kDim).metric(Metric::euclidean).segmented_storage(true);
+    EXPECT_THROW((void)elips::open(dir.string(), config), elips::StorageError);
+    EXPECT_EQ(read_file(seg), bytes);
+
+    const std::uint32_t valid_version = 3U;
+    std::memcpy(bytes.data() + 4, &valid_version, 4);
+    {
+        std::ofstream out(seg, std::ios::binary | std::ios::trunc);
+        out.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+    }
+    auto recovered = elips::open(dir.string(), config);
+    EXPECT_EQ(recovered->collection("main").info().count, 5U);
+    recovered->abandon();
 }
 
 // -------------------------- malformed input ---------------------------------
@@ -440,6 +487,7 @@ TEST(M5QuantizationPersistence, CorruptCodecTagIsRejected) {
     Config config;
     config.dimension(kDim).metric(Metric::euclidean).segmented_storage(false);
     EXPECT_THROW((void)elips::open(dir.string(), config), elips::StorageError);
+    EXPECT_EQ(read_file(snapshot), bytes);
 }
 
 // ------------------------------ lifecycle ------------------------------------

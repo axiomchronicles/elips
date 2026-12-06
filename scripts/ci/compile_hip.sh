@@ -62,12 +62,12 @@ docker run --rm "${PLATFORM_ARG[@]}" \
         cmake -S /src -B /build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DELIPS_ENABLE_ROCM=ON \
-            -DCMAKE_HIP_COMPILER=/opt/rocm/bin/hipcc \
+            -DCMAKE_PREFIX_PATH=/opt/rocm \
             -DCMAKE_HIP_ARCHITECTURES="${HIP_ARCH}" \
-            -DELIPS_BUILD_TESTS=OFF \
+            -DBUILD_TESTING=OFF \
             -DELIPS_BUILD_CLI=OFF \
             -DELIPS_BUILD_BENCH=OFF \
-            -DELIPS_BUILD_PYTHON=OFF
+            -DELIPS_ENABLE_PYTHON=OFF
         echo ">> building target elips_gpu_hip"
         cmake --build /build --target elips_gpu_hip -j"$(nproc)"
         echo ">> HIP backend objects:"

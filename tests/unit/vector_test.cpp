@@ -86,4 +86,12 @@ TEST(VectorTest, DimensionMatchesSize) {
     }
 }
 
+TEST(VectorTest, ExtremeFiniteValuesNormalizeToUnitLength) {
+    const Vector huge{std::vector<float>{1e20F}};
+    EXPECT_FLOAT_EQ(huge.normalized().values()[0], 1.0F);
+
+    const Vector tiny{std::vector<float>{1e-30F}};
+    EXPECT_FLOAT_EQ(tiny.normalized().values()[0], 1.0F);
+}
+
 }  // namespace

@@ -31,6 +31,7 @@ from elips._native import (
     InvalidVector,
     LockConflict,
     NotFound,
+    NotTrainedError,
     ParseError,
     StorageError,
 )
@@ -41,14 +42,6 @@ DimensionMismatchError = DimensionMismatch
 InvalidVectorError = InvalidVector
 NotFoundError = NotFound
 LockConflictError = LockConflict
-
-
-class NotTrainedError(ElipsError):
-    """A compressed/IVF index was searched before its codebook was trained.
-
-    FAISS parity for ``is_trained``: training (``Collection.train`` /
-    ``compress``) must run on representative data before encoded search.
-    """
 
 
 class CollectionNotFoundError(NotFoundError):

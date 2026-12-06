@@ -2,7 +2,7 @@
 # ============================================================================
 # ELIPS CUDA backend compile-check  —  EXPERIMENTAL / NOT HARDWARE-VALIDATED
 # ----------------------------------------------------------------------------
-# Compiles ONLY the CUDA backend translation units (CudaBackend.cu +
+# Compiles ONLY the CUDA backend translation units (CudaBackend.cpp +
 # kernels/*.cu) inside an NVIDIA CUDA devel container. No GPU is required: this
 # proves the code compiles with nvcc + cuBLAS, not that it runs. For an actual
 # runtime check, run the gated test suite (tests/gpu/cuda) on an x86_64 host
@@ -46,10 +46,10 @@ docker run --rm "${PLATFORM_ARG[@]}" \
             -DELIPS_ENABLE_CUDA=ON \
             -DCMAKE_CUDA_COMPILER=nvcc \
             -DCMAKE_CUDA_ARCHITECTURES="${CUDA_ARCHS}" \
-            -DELIPS_BUILD_TESTS=OFF \
+            -DBUILD_TESTING=OFF \
             -DELIPS_BUILD_CLI=OFF \
             -DELIPS_BUILD_BENCH=OFF \
-            -DELIPS_BUILD_PYTHON=OFF
+            -DELIPS_ENABLE_PYTHON=OFF
         echo ">> building target elips_gpu_cuda"
         cmake --build /build --target elips_gpu_cuda -j"$(nproc)"
         echo ">> CUDA backend objects:"

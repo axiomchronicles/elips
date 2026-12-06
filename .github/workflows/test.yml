@@ -106,7 +106,7 @@ jobs:
         run: |
           PYTHONPATH=bindings/python python3 examples/python/01_getting_started.py || PYTHONPATH=bindings/python python examples/python/01_getting_started.py
       - name: Install test tooling
-        run: python -m pip install --upgrade pytest mypy
+        run: python -m pip install --upgrade pytest mypy numpy
       - name: Python test suite
         shell: bash
         run: PYTHONPATH=bindings/python python -m pytest tests/python -q

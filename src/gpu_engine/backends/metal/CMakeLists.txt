@@ -29,7 +29,8 @@ target_compile_options(elips_gpu_metal PRIVATE -Wall -Wextra -Wpedantic)
 find_program(XCRUN xcrun REQUIRED)
 set(ELIPS_METAL_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/shaders/elips_distance_kernels.metal)
 set(ELIPS_METAL_AIR ${CMAKE_CURRENT_BINARY_DIR}/elips_distance_kernels.air)
-set(ELIPS_METAL_LIB ${CMAKE_CURRENT_BINARY_DIR}/elips_kernels.metallib)
+set(ELIPS_METAL_LIB "${CMAKE_CURRENT_BINARY_DIR}/elips_kernels.metallib"
+    CACHE INTERNAL "Path to compiled Metal shader library")
 
 add_custom_command(
     OUTPUT ${ELIPS_METAL_AIR}

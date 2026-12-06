@@ -840,11 +840,11 @@ Collection::Collection(std::string name, const Config& config
 }
 
 Vector Collection::prepare(const Vector& vector) const {
-    if (vector.dimension() != config_.dimension()) {
+    if (vector.values().size() != config_.dimension()) {
         throw DimensionMismatch{"vector dimension does not match collection: "
                                 "expected d=" +
                                 std::to_string(config_.dimension()) + ", got " +
-                                std::to_string(vector.dimension())};
+                                std::to_string(vector.values().size())};
     }
     if (!all_finite(vector.values())) {
         throw InvalidVector{"vector contains NaN or Inf"};
@@ -1850,43 +1850,50 @@ std::unique_ptr<Database> open(const std::string& path,
     auto instance = std::make_unique<Database>(path, effective,
                                                     /*persistent=*/true,
                                                     std::move(lock));
-    configure_gpu_backend(*instance, effective);
+    // Keep failed opens from running ~Database()'s auto-checkpoint, which would
+    // overwrite the on-disk manifest/snapshot/WAL with an empty database.
+    try {
+        configure_gpu_backend(*instance, effective);
 
-    const fs::path manifest = fs::path(path) / manifest_file;
-    const fs::path snapshot = fs::path(path) / snapshot_file;
-    if (fs::exists(manifest)) {
-        load_segmented_state(path, *instance);
-    } else if (fs::exists(snapshot)) {
-        load_snapshot_file(snapshot, *instance);
-    }
-
-    const fs::path walpath = fs::path(path) / wal_file;
-    for (const auto& entry : WAL::replay(walpath)) {
-        Collection& collection = instance->collection(entry.collection);
-        collection.set_read_only(false);
-        if (entry.op == WAL::Op::insert_q) {
-            // The codebook came from the snapshot that was loaded above.
-            // quantize() checkpoints before resetting the log, so an insert_q
-            // record can never predate the codebook that decodes it.
-            collection.place_record(Record{entry.id, Vector{}, entry.payload,
-                                      entry.document, entry.chunk, entry.lineage,
-                                      entry.codes, entry.codec});
-        } else if (entry.op == WAL::Op::insert || entry.op == WAL::Op::insert_ex) {
-            collection.add(Vector{entry.vector}, entry.payload, entry.id, entry.document,
-                        entry.chunk, entry.lineage);
-        } else {
-            collection.remove(entry.id);
+        const fs::path manifest = fs::path(path) / manifest_file;
+        const fs::path snapshot = fs::path(path) / snapshot_file;
+        if (fs::exists(manifest)) {
+            load_segmented_state(path, *instance);
+        } else if (fs::exists(snapshot)) {
+            load_snapshot_file(snapshot, *instance);
         }
-    }
 
-    if (effective.access_mode() != AccessMode::read_only &&
-        effective.durability() != Durability::ephemeral) {
-        const bool sync = effective.durability() != Durability::relaxed;
-        instance->attach_wal(std::make_unique<WAL>(walpath, sync));
-    }
+        const fs::path walpath = fs::path(path) / wal_file;
+        for (const auto& entry : WAL::replay(walpath)) {
+            Collection& collection = instance->collection(entry.collection);
+            collection.set_read_only(false);
+            if (entry.op == WAL::Op::insert_q) {
+                // The codebook came from the snapshot that was loaded above.
+                // quantize() checkpoints before resetting the log, so an insert_q
+                // record can never predate the codebook that decodes it.
+                collection.place_record(Record{entry.id, Vector{}, entry.payload,
+                                          entry.document, entry.chunk, entry.lineage,
+                                          entry.codes, entry.codec});
+            } else if (entry.op == WAL::Op::insert || entry.op == WAL::Op::insert_ex) {
+                collection.add(Vector{entry.vector}, entry.payload, entry.id, entry.document,
+                            entry.chunk, entry.lineage);
+            } else {
+                collection.remove(entry.id);
+            }
+        }
 
-    if (effective.access_mode() == AccessMode::read_only) {
-        apply_read_only_mode(*instance);
+        if (effective.access_mode() != AccessMode::read_only &&
+            effective.durability() != Durability::ephemeral) {
+            const bool sync = effective.durability() != Durability::relaxed;
+            instance->attach_wal(std::make_unique<WAL>(walpath, sync));
+        }
+
+        if (effective.access_mode() == AccessMode::read_only) {
+            apply_read_only_mode(*instance);
+        }
+    } catch (...) {
+        instance->abandon();
+        throw;
     }
 
     return instance;
